@@ -1,0 +1,36 @@
+SPDX-License-Identifier: GPL-3.0-or-later
+Copyright (c) 2026 Johannes Kindler
+Changed file: sources/src/search.cpp, Rodent IV at commit e8d84c8c (modified 2026-11-16).
+Part of engine-sources (rodent/patches/); "es.py build" applies it after rodent-think-thread.patch and
+rodent-stdin-eof.patch to a working copy of the sources.
+
+Rodent IV: the slowdown (UCI_LimitStrength) no longer reads the clock at every node
+
+cEngine::Slowdown() (search.cpp) runs at every node (search.cpp, quiesce.cpp). With the slowdown
+active (Par.npsLimit, below 2800 Elo) it computed GetMS() (gettimeofday) and the nodes per second
+each time, and sleeps 10 ms as long as Rodent is faster than EloToSpeed. On the x86_64 emulator one
+read of the clock costs up to 8.4 us depending on the start (sample of 2026-11-16: gettimeofday
+8.3-8.6 us, clock_gettime the same; no vDSO clock): throttled, Rodent reached only about
+72,000-100,000 nodes/s, unthrottled (2800) 1.0-2.0 million. For playing levels with a node limit of
+EloToSpeed x 2.5 s, EloToSpeed is above this ceiling from about 2450 Elo: the levels with 2550-2750
+Elo (533,397 to 2,133,290 nodes) took 5.4 to 28.7 s instead of 2.5 s (three starts of the emulator).
+Slowdown now reads the clock only at every max(1, npsLimit / 1000)-th node, that is about 1000 times
+per second of the limit: up to about 1850 Elo (npsLimit below 2000) at every node as before, at 2750
+Elo at about every 853rd node. The slowdown therefore acts at most the nodes of one millisecond later
+(it sleeps in steps of 10 ms anyway); the search itself does not change (the limit is the number of
+nodes, the slowdown only sleeps). With the patch each of these levels stayed below 5 s in a
+measurement of all levels.
+
+diff --git a/sources/src/search.cpp b/sources/src/search.cpp
+--- a/sources/src/search.cpp
++++ b/sources/src/search.cpp
+@@ -1309,7 +1309,8 @@ void cEngine::Slowdown() {
+ 
+     // Handling slowdown for weak levels
+ 
+-    if (Par.npsLimit && mRootDepth > 1) {
++    if (Par.npsLimit && mRootDepth > 1
++        && Glob.nodes % (U64)Max(1, Par.npsLimit / 1000) == 0) {
+         int time = GetMS() - msStartTime + 1;
+         int nps = (int)GetNps(time);
+         while (nps > Par.npsLimit) {

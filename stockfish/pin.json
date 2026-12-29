@@ -1,0 +1,92 @@
+{
+  "engine": "stockfish",
+  "binary": "stockfish",
+  "licence": "GPL-3.0-or-later",
+  "source": {
+    "url": "https://github.com/official-stockfish/Stockfish.git",
+    "ref": "sf_19",
+    "commit": "edb0d9db6731067ec50ce619ff372b463bc4dd5d",
+    "date": "2026-09-05",
+    "time": 1788595379,
+    "tree": "418af042b3c0aade628c1c98f13942659e67e64d"
+  },
+  "copying": "Copying.txt",
+  "nets": {
+    "nn-1a298aa575a0.nnue": {
+      "size": 98511183,
+      "sha256": "1a298aa575a085434d29027978dc36867fe9c5bcea9376654b7a8eba1e52dfc2",
+      "licence": "CC0-1.0",
+      "url": "https://tests.stockfishchess.org/api/nn/nn-1a298aa575a0.nnue"
+    }
+  },
+  "toolchain": {
+    "ndk": "30.0.16248370",
+    "clang": "Android (16134705, based on r574158c) clang version 21.0.0 (https://android.googlesource.com/toolchain/llvm-project 9f872551d3c681d06fd303b36f16ed5c274735eb)",
+    "api": 24
+  },
+  "abis": ["arm64-v8a", "x86_64"],
+  "patches": [],
+  "components": [
+    {
+      "id": "stockfish",
+      "kind": "copyleft",
+      "name": "Stockfish",
+      "display": "Stockfish 19",
+      "version": "sf_19 (edb0d9db)",
+      "spdx": "GPL-3.0-or-later",
+      "copyright": "Copyright (C) 2004-2026 The Stockfish developers (see AUTHORS file)",
+      "licenceFile": "licenses/GPL-3.0.txt",
+      "licenceFileSha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+      "licenceFileUpstream": "Copying.txt",
+      "upstreamUrl": "https://github.com/official-stockfish/Stockfish",
+      "authorsFile": "AUTHORS",
+      "authorsUrl": "https://github.com/official-stockfish/Stockfish/blob/edb0d9db6731067ec50ce619ff372b463bc4dd5d/AUTHORS",
+      "protocol": "UCI",
+      "project": {"de": "dem Stockfish-Projekt", "en": "the Stockfish project"},
+      "modified": false,
+      "evidence": "header 'version 3 of the License, or (at your option) any later version' in 71 of 72 source files at the pinned commit (the other one is incbin.h); Copying.txt is the GPLv3 text without additional terms (sha256 3972dc97…36986)"
+    },
+    {
+      "id": "stockfish-net",
+      "kind": "free",
+      "name": "nn-1a298aa575a0.nnue",
+      "version": "sha256 1a298aa575a0…1e52dfc2",
+      "spdx": "CC0-1.0",
+      "licenceFile": "licenses/CC0-1.0.txt",
+      "licenceFileSha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "upstreamUrl": "https://github.com/official-stockfish/networks",
+      "embeddedIn": "stockfish",
+      "attribution": {
+        "de": "Trainiert u. a. mit Daten des Projekts Leela Chess Zero; diese stehen unter der Open Database License (ODbL) 1.0.",
+        "en": "Trained, among others, on data from the Leela Chess Zero project, which is available under the Open Database License (ODbL) 1.0.",
+        "links": ["https://storage.lczero.org/files/training_data/", "https://opendatacommons.org/licenses/odbl/1-0/"]
+      },
+      "evidence": "README and LICENSE of the repository official-stockfish/networks (CC0 1.0 Universal), upload terms of Fishtest; training data ODbL 1.0 (README of Stockfish, LICENSE.txt of the Lc0 data storage)"
+    },
+    {
+      "id": "llvm-libcxx",
+      "kind": "free",
+      "name": "LLVM libc++/libc++abi",
+      "version": "NDK 30.0.16248370, llvm-project 9f872551d3c681d06fd303b36f16ed5c274735eb",
+      "spdx": "Apache-2.0 WITH LLVM-exception",
+      "licenceUrl": "https://github.com/llvm/llvm-project/blob/main/libcxx/LICENSE.TXT",
+      "upstreamUrl": "https://android.googlesource.com/toolchain/llvm-project",
+      "embeddedIn": "stockfish",
+      "voluntary": true,
+      "note": "statically linked (-static-libstdc++); the LLVM policy requires no notice, this line is voluntary",
+      "evidence": "libcxx/LICENSE.TXT (Apache-2.0 WITH LLVM-exception), LLVM Developer Policy"
+    },
+    {
+      "id": "incbin",
+      "kind": "free",
+      "name": "incbin (src/incbin/incbin.h)",
+      "version": "in the Stockfish tree at the pinned commit",
+      "spdx": "Unlicense",
+      "copyright": "Dale Weiler (public domain, see src/incbin/UNLICENCE)",
+      "licenceFileUpstream": "src/incbin/UNLICENCE",
+      "upstreamUrl": "https://github.com/graphitemaster/incbin",
+      "embeddedIn": "stockfish",
+      "evidence": "file src/incbin/UNLICENCE at the pinned commit"
+    }
+  ]
+}

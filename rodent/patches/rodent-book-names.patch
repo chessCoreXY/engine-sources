@@ -1,0 +1,59 @@
+SPDX-License-Identifier: GPL-3.0-or-later
+Copyright (c) 2026 Johannes Kindler
+Modified files, Rodent IV at commit e8d84c8c (modified 2026-11-16):
+personalities/strangler.txt, personalities/spassky.txt and personalities/deborah.txt.
+Part of engine-sources (rodent/patches/); "es.py build" applies it after
+the other three patches to a working copy of the sources. It changes run-time data only
+(personalities/), not the program.
+
+Rodent IV: three personalities find their guide book (GuideBookFile) again
+
+Rodent opens a book with fopen(<name from the personality>) in the folder books/ under RODENT4HOME
+(book.cpp, OpenPolyglot); if there is no file with exactly this name, it skips the book without an
+error and plays from the main book only (MainBookFile). Android distinguishes upper and lower case.
+Three guide books in the tree have a different name than their personality states:
+
+  strangler.txt  guide/strangler.bin      -> guide/Strangler.bin      (the file in the tree)
+  spassky.txt    players/ph_spassky2.bin  -> players/ph-spassky2.bin  (the file in the tree)
+  deborah.txt    guide/guide.bin          -> guide.bin                (books/guide.bin, the default
+                                                                       guide book of Rodent)
+
+Without the patch Rodent (Linux, x86_64, Verbose, data in a case-sensitive folder) reported
+"reading book file '<name>' (failure)" for all three and used the main book only: Strangler and
+Deborah rodent.bin, Spassky hist/_31to80.bin instead of its own book. All three are listed in
+personalities/basic.ini. swapper.txt names guide/guide.bin as well, but is not listed in basic.ini and
+stays as it is. players/ph-spassky2.bin is one of the books without a stated licence; it is missing in
+data set minimal, where Spassky plays from the main book only, as before.
+
+diff --git a/personalities/strangler.txt b/personalities/strangler.txt
+--- a/personalities/strangler.txt
++++ b/personalities/strangler.txt
+@@ -64,5 +64,5 @@
+ setoption name Selectivity value 175
+ setoption name SearchSkill value 10
+ setoption name BookFilter value 20
+-setoption name GuideBookFile value guide/strangler.bin
++setoption name GuideBookFile value guide/Strangler.bin
+ setoption name MainBookFile value rodent.bin
+diff --git a/personalities/spassky.txt b/personalities/spassky.txt
+--- a/personalities/spassky.txt
++++ b/personalities/spassky.txt
+@@ -67,7 +67,7 @@
+ setoption name Selectivity value 175
+ setoption name SearchSkill value 10
+ setoption name BookFilter value 20
+-setoption name GuideBookFile value players/ph_spassky2.bin
++setoption name GuideBookFile value players/ph-spassky2.bin
+ setoption name MainBookFile value hist/_31to80.bin
+ ;
+ ; ToDo
+diff --git a/personalities/deborah.txt b/personalities/deborah.txt
+--- a/personalities/deborah.txt
++++ b/personalities/deborah.txt
+@@ -64,5 +64,5 @@
+ setoption name Selectivity value 175
+ setoption name SearchSkill value 10
+ setoption name BookFilter value 20
+-setoption name GuideBookFile value guide/guide.bin
++setoption name GuideBookFile value guide.bin
+ setoption name MainBookFile value rodent.bin

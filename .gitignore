@@ -1,0 +1,9 @@
+# engine-sources: im Git ignoriert
+.cache/
+.work/
+.local/
+dist/
+__pycache__/
+*.pyc
+*.part
+/*/out/

@@ -1,0 +1,25 @@
+{
+  "engines": {
+    "other": {"binary": "other", "abis": {}},
+    "stockfish": {
+      "abis": {
+        "x86_64": {
+          "elf": {"interp": "/system/bin/linker64", "machine": 62, "type": "DYN"},
+          "flags": {"cxx": "-O3 -DTEST", "ld": "-pie"},
+          "sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+          "size": 1234
+        }
+      },
+      "binary": "stockfish",
+      "handshake": {"abi": "x86_64", "device": "test_model, Android 99 (API 99)",
+                    "file": "packages/example_engines/test/golden/handshakes/stockfish.txt"},
+      "licence": "GPL-3.0",
+      "smoke": {"x86_64": {"bestmove": "bestmove e7e5", "device": "test_model, Android 99 (API 99)",
+                           "exit": "exit=0", "id": "Stockfish 99", "ok": true, "seconds": 1.0}},
+      "source": {"commit": "edb0d9db6731067ec50ce619ff372b463bc4dd5d", "date": "2026-09-05",
+                 "nets": {"nn-1a298aa575a0.nnue": {"sha256": "1a298aa575a085434d29027978dc36867fe9c5bcea9376654b7a8eba1e52dfc2", "size": 98511183}},
+                 "ref": "sf_19", "url": "https://github.com/official-stockfish/Stockfish.git"}
+    }
+  },
+  "toolchain": {"api": 24, "clang": "test clang 1.0", "ndk": "30.0.16248370"}
+}

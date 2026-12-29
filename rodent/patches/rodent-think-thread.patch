@@ -1,0 +1,30 @@
+SPDX-License-Identifier: GPL-3.0-or-later
+Copyright (c) 2026 Johannes Kindler
+Changed file: sources/src/rodent.h, Rodent IV at commit e8d84c8c (modified 2026-11-07).
+Part of engine-sources (rodent/patches/); "es.py build" applies it to a working copy of the sources.
+
+Rodent IV: pass the pointer to the position to the search thread by value
+
+cEngine::StartThinkThread(POS *p) starts the search with std::thread([&] { Think(p); }): the lambda
+holds only a reference to the parameter p, and the new thread reads p only once it runs. By then
+StartThinkThread has long returned and the lifetime of p is over. clang from the NDK then reuses the
+same stack slot for the pointer of the timer thread (ParseGo, uci.cpp); instead of the position the
+search thread copies heap memory into curr (search.cpp, Think) and works on garbage: SIGSEGV in
+Evaluate/Search or an impossible bestmove (a1b1).
+Measured 2026-11-06/07 outside the opening book: almost every search on a phone (arm64) and in the
+emulator (x86_64), about 70 % (35 of 50) with translated arm64 in the emulator, where the thread
+often starts early enough; HWASan: "stack tag-mismatch, READ of size 8 in thread T1 ... located in
+stack of thread T0" at rodent.h:984. With [this, p] the value of p is stored in the thread object.
+
+diff --git a/sources/src/rodent.h b/sources/src/rodent.h
+--- a/sources/src/rodent.h
++++ b/sources/src/rodent.h
+@@ -981,7 +981,7 @@ class cEngine {
+     std::thread mWorker;
+     void StartThinkThread(POS *p) {
+         mDpCompleted = 0;
+-        mWorker = std::thread([&] { Think(p); });
++        mWorker = std::thread([this, p] { Think(p); });
+     }
+
+     ~cEngine() { WaitThinkThread(); };  // should fix crash on windows on console closing

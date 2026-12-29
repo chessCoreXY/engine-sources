@@ -1,0 +1,12 @@
+# engine-sources: Lizenz für eigene Dateien ohne Kopf (JSON-Daten, Testdaten, Einstellungen).
+# Die Texte unter <engine>/licenses/ sind unveränderte fremde Lizenztexte, byte-genau, LF, mit sha256 im Pin
+# (licenceFileSha256); wessen Text welche Datei ist, steht im Pin (components). Patch-Dateien
+# unter <engine>/patches/ und eigene Dateien einer Engine (etwa ein Ersatz-Header) tragen ihre eigene SPDX-Zeile.
+# Diese Datei nennt keine Engine: Eine Engine hinzufügen oder entfernen ändert sie nicht.
+version = 1
+
+[[annotations]]
+path = ["**/*.json", "tests/fixtures/**", ".gitignore", ".gitattributes", "REUSE.toml"]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 Johannes Kindler"
+SPDX-License-Identifier = "MIT"

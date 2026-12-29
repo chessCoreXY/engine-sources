@@ -1,0 +1,14 @@
+# Zeilenenden LF; fremde Quellen, Netze, Bücher, Archive und Programme byte-genau
+* text=auto eol=lf
+*.nnue binary
+*.tbin binary
+*.compr binary
+*.bin binary
+*.so binary
+*.exe binary
+*.zip binary
+*.tar.gz binary
+*.gz binary
+*.pdf binary
+*.png binary
+*.ttf binary

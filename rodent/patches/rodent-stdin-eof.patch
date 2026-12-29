@@ -1,0 +1,35 @@
+SPDX-License-Identifier: GPL-3.0-or-later
+Copyright (c) 2026 Johannes Kindler
+Changed file: sources/src/uci.cpp, Rodent IV at commit e8d84c8c (modified 2026-11-07).
+Part of engine-sources (rodent/patches/); "es.py build" applies it to a working copy of the sources.
+
+Rodent IV: treat the end of stdin like "quit" instead of calling exit() in the reading thread
+
+ReadLine (uci.cpp) called exit(0) at EOF. During a search, however, the timer thread from ParseGo
+reads stdin (CheckTimeout, search.cpp). If the end of input arrives there, exit() runs next to the
+search thread, which is still working, while main waits in join: the static destructors free the hash
+table (SIGSEGV in the search thread, ChessHeapClass::Store), or ~cEngine joins the search thread a
+second time ("thread::join failed: Invalid argument", SIGABRT). Measured 2026-11-07 with
+rodent-think-thread.patch, stdin closed without quit during "go movetime 3000": crash on a phone
+(arm64) 10/10, emulator x86_64 5/5 and translated arm64 3/3; clean with quit before it; exit code 0
+with this patch (emulator x86_64 5/5, translated arm64 5/5). It matters when the program that
+started Rodent dies during a search and closes stdin without sending quit. With "quit" Rodent ends in
+its own way: at once without a search (as before), during a search through abortSearch/goodbye with
+exit(0) in ParseGo after the joins.
+
+diff --git a/sources/src/uci.cpp b/sources/src/uci.cpp
+--- a/sources/src/uci.cpp
++++ b/sources/src/uci.cpp
+@@ -37,8 +37,10 @@ void ReadLine(char *str, int n) {
+ 
+     char *ptr;
+ 
+-    if (fgets(str, n, stdin) == NULL)
+-        exit(0);
++    if (fgets(str, n, stdin) == NULL) {
++        strcpy(str, "quit");
++        return;
++    }
+     if ((ptr = strchr(str, '\n')) != NULL)
+         *ptr = '\0';
+ 

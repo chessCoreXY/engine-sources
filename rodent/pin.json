@@ -1,0 +1,224 @@
+{
+  "engine": "rodent",
+  "binary": "rodent4",
+  "licence": "GPL-3.0-or-later",
+  "source": {
+    "url": "https://github.com/nescitus/rodent-iv.git",
+    "ref": "master",
+    "refKind": "commit",
+    "commit": "e8d84c8c8c189a1cf4eb27c578fc573af3b916d2",
+    "tree": "5d9acaa6f9125f3ef0dc1cf8275a4e6914d81340",
+    "date": "2021-04-29",
+    "time": 1619676595,
+    "exclude": ["mac/rodentIV"],
+    "keptTree": "e8243a294c88986b5bba45438e1313095cc70463",
+    "excludeNote": {
+      "de": "Ein fertiges Programm für macOS (mac/rodentIV); aus welchem Stand der Quellen es gebaut ist, lässt sich nicht prüfen. Zum Bauen und Starten nicht nötig",
+      "en": "a prebuilt program for macOS (mac/rodentIV); which state of the sources it was built from cannot be checked. Not needed to build or run"
+    }
+  },
+  "copying": "LICENSE",
+  "toolchain": {
+    "ndk": "30.0.16248370",
+    "clang": "Android (16134705, based on r574158c) clang version 21.0.0 (https://android.googlesource.com/toolchain/llvm-project 9f872551d3c681d06fd303b36f16ed5c274735eb)",
+    "api": 24
+  },
+  "abis": ["arm64-v8a", "x86_64"],
+  "needed": ["libc.so", "libm.so", "libdl.so"],
+  "patches": [
+    {
+      "file": "patches/rodent-think-thread.patch",
+      "sha256": "761058312a7024c0c8ddf9012d74e3c137104b825b13b916bdf9d6147a32b48b",
+      "newline": "lf",
+      "licence": "GPL-3.0-or-later",
+      "note": {
+        "de": "Der Such-Thread bekommt den Zeiger auf die Stellung als Kopie statt als Referenz (sonst Absturz oder ein unmöglicher Zug)",
+        "en": "the search thread receives a copy of the position pointer instead of a reference (otherwise a crash or an impossible move)"
+      },
+      "date": "2026-11-07"
+    },
+    {
+      "file": "patches/rodent-stdin-eof.patch",
+      "sha256": "18bc39f376f63f9b5214390dd882a0ff378ee8772b1082cd9551170b76048b2f",
+      "newline": "lf",
+      "licence": "GPL-3.0-or-later",
+      "note": {
+        "de": "Das Ende der Eingabe wirkt wie „quit“ statt exit() im lesenden Thread (sonst Absturz während einer Suche)",
+        "en": "end of input acts like \"quit\" instead of exit() in the reading thread (otherwise a crash during a search)"
+      },
+      "date": "2026-11-07"
+    },
+    {
+      "file": "patches/rodent-slowdown-clock.patch",
+      "sha256": "7787fcdd9d8be0f66e9bfd6bec54a08309e49b8386cccb6238cfb5f3b95e5ac6",
+      "newline": "lf",
+      "licence": "GPL-3.0-or-later",
+      "note": {
+        "de": "Die Drossel (UCI_LimitStrength) liest die Uhr nur noch etwa 1000-mal je Sekunde statt bei jedem Knoten (sonst brauchen gedrosselte Suchen, wo das Lesen der Uhr teuer ist, ein Vielfaches der Zeit)",
+        "en": "the slowdown (UCI_LimitStrength) reads the clock only about 1000 times per second instead of at every node (otherwise throttled searches take many times as long where reading the clock is expensive)"
+      },
+      "date": "2026-11-16"
+    },
+    {
+      "file": "patches/rodent-book-names.patch",
+      "sha256": "b8078e9b2be82c7de72fd2a90234186ba4cd22c84f094b02c52cb519f7bf53b8",
+      "newline": "lf",
+      "licence": "GPL-3.0-or-later",
+      "note": {
+        "de": "Die Persönlichkeiten Deborah, Spassky und Strangler nennen ihr Leitbuch in der genauen Schreibung (sonst spielen sie nur aus dem Hauptbuch); nur Daten, das Programm bleibt gleich",
+        "en": "the personalities Deborah, Spassky and Strangler name their guide book with its exact spelling (otherwise they play from the main book only); data only, the program stays the same"
+      },
+      "date": "2026-11-16"
+    }
+  ],
+  "patchedTree": "sha256:499a769e6faff9c5129850c6675a9655fda734fe74b738600fbc5de2b6a2947e",
+  "data": {
+    "dir": "rodent4",
+    "folders": [{"from": "personalities"}, {"from": "books"}],
+    "exclude": ["*#*"],
+    "origin": {
+      "de": "books/ und personalities/ aus github.com/nescitus/rodent-iv am Commit e8d84c8c; Datensatz full: alle 47 Bücher und 39 Dateien der Persönlichkeiten",
+      "en": "books/ and personalities/ from github.com/nescitus/rodent-iv at commit e8d84c8c; data set full: all 47 books and 39 personality files"
+    }
+  },
+  "dataset": "full",
+  "datasets": {
+    "full": {
+      "note": {
+        "de": "alle Bücher und Persönlichkeiten: 86 Dateien, 71.593.155 B; Vorgabe. Enthält 21 Bücher Dritter, für die keine Quelle eine Lizenz nennt (Komponente rodent-books-third)",
+        "en": "all books and personalities: 86 files, 71,593,155 B; default. Contains 21 third-party books for which no source states a licence (component rodent-books-third)"
+      }
+    },
+    "minimal": {
+      "note": {
+        "de": "ohne die 21 Bücher ohne genannte Lizenz: 65 Dateien, 17.112.979 B; für alle, die nur Dateien mit genannter Lizenz weitergeben wollen",
+        "en": "without the 21 books that state no licence: 65 files, 17,112,979 B; for anyone who wants to pass on only files with a stated licence"
+      },
+      "exclude": ["books/players/ph-*.bin", "books/players/rj-*.bin", "books/players/bn-*.bin", "books/guide/ph-*.bin", "books/guide_960.bin", "mac/rodentIV"],
+      "keptTree": "70554fc77f21563eed0857e6ef7fa33d890056fb",
+      "patchedTree": "sha256:07006790d3f694f6beec56866bb559fbc8a8fea30dfd075e5a988d5ae8a7fa99",
+      "excludeNote": {
+        "de": "21 Eröffnungsbücher Dritter (Pawel Hase, Rob Robinson, Brendan J. Norman, guide_960.bin), für die keine Quelle eine Lizenz nennt; zum Bauen und Starten nicht nötig, Rodent nimmt dann das Hauptbuch. Dazu wie bei full ein fertiges Programm für macOS (mac/rodentIV), dessen Stand der Quellen sich nicht prüfen lässt",
+        "en": "21 third-party opening books (Pawel Hase, Rob Robinson, Brendan J. Norman, guide_960.bin) for which no source states a licence; not needed to build or run, Rodent then uses the main book. Also, as in full, a prebuilt program for macOS (mac/rodentIV) whose state of the sources cannot be checked"
+      },
+      "origin": {
+        "de": "books/ und personalities/ aus github.com/nescitus/rodent-iv am Commit e8d84c8c; Datensatz minimal: ohne die 21 Bücher ohne genannte Lizenz",
+        "en": "books/ and personalities/ from github.com/nescitus/rodent-iv at commit e8d84c8c; data set minimal: without the 21 books that state no licence"
+      },
+      "withoutComponents": ["rodent-books-third"]
+    }
+  },
+  "components": [
+    {
+      "id": "rodent",
+      "kind": "copyleft",
+      "name": "Rodent IV",
+      "display": "Rodent IV 0.33",
+      "version": "0.33 (e8d84c8c, 2021-04-29)",
+      "spdx": "GPL-3.0-or-later",
+      "copyright": "Copyright (C) 2009-2011 Pablo Vazquez (Sungorus author); Copyright (C) 2011-2020 Pawel Koziol; Copyright (C) 2020 Bernhard C. Maerz",
+      "licenceFile": "licenses/GPL-3.0.txt",
+      "licenceFileSha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+      "licenceFileUpstream": "LICENSE",
+      "upstreamUrl": "https://github.com/nescitus/rodent-iv",
+      "protocol": "UCI",
+      "project": {"de": "dem Rodent-Projekt", "en": "the Rodent project"},
+      "modified": true,
+      "changes": {
+        "de": "Der Such-Thread bekommt die Stellung als Kopie des Zeigers; das Ende der Eingabe wirkt wie „quit“; die Drossel (UCI_LimitStrength) liest die Uhr seltener; die Persönlichkeiten Deborah, Spassky und Strangler nennen ihr Leitbuch in der genauen Schreibung; dazu ein Ersatz-Header für wordexp",
+        "en": "the search thread receives a copy of the position pointer; end of input acts like \"quit\"; the slowdown (UCI_LimitStrength) reads the clock less often; the personalities Deborah, Spassky and Strangler name their guide book with its exact spelling; plus a replacement header for wordexp"
+      },
+      "changedDate": "2026-11-16",
+      "evidence": "header 'either version 3 of the License, or (at your option) any later version' in 32 of 39 source files at the pinned commit; LICENSE is the GPLv3 text without additional terms (sha256 3972dc97…36986); the changes are the files under patches/ and compat/"
+    },
+    {
+      "id": "rodent-magicmoves",
+      "kind": "free",
+      "name": "magicmoves (sources/src/magicmoves.cpp, magicmoves.h)",
+      "version": "in the Rodent tree at the pinned commit, shortened by Pawel Koziol in 2016",
+      "spdx": "Zlib",
+      "copyright": "Copyright (C) 2007 Pradyumna Kannan",
+      "licenceFileUpstream": "sources/src/magicmoves.h",
+      "upstreamUrl": "https://github.com/nescitus/rodent-iv",
+      "embeddedIn": "rodent",
+      "evidence": "licence text in the header of magicmoves.h at the pinned commit (sha256 of the file 2373a66d…9198c7)"
+    },
+    {
+      "id": "rodent-books",
+      "kind": "free",
+      "name": "Rodent opening books (books/)",
+      "displayName": {"de": "Rodent-Eröffnungsbücher (books/)", "en": "Rodent opening books (books/)"},
+      "version": "e8d84c8c, 26 files",
+      "spdx": "GPL-3.0-or-later",
+      "copyright": "Pawel Koziol",
+      "upstreamUrl": "https://github.com/nescitus/rodent-iv",
+      "embeddedIn": "rodent",
+      "attribution": {
+        "de": "Eröffnungsbücher von Pawel Koziol, teils aus Partien der Sammlungen von Norm Pollock (40H) und PgnMentor.",
+        "en": "Opening books by Pawel Koziol, partly from games in the collections of Norm Pollock (40H) and PgnMentor.",
+        "links": []
+      },
+      "evidence": "authors named in books/**/#readme.txt and in the upstream Git history; part of the author's repository, whose LICENSE is the GPLv3; no separate licence statement for the books"
+    },
+    {
+      "id": "rodent-books-third",
+      "kind": "free",
+      "name": "third-party opening books (data set full only)",
+      "displayName": {"de": "Eröffnungsbücher Dritter (nur Datensatz full)", "en": "third-party opening books (data set full only)"},
+      "version": "e8d84c8c, 21 files",
+      "spdx": "NOASSERTION",
+      "copyright": "Pawel Hase (ph-*), Rob Robinson (rj-*), Brendan J. Norman (bn-*), unknown (guide_960.bin)",
+      "upstreamUrl": "https://github.com/nescitus/rodent-iv",
+      "embeddedIn": "rodent",
+      "attribution": {
+        "de": "Bücher von Pawel Hase (chesspraga.cz), Rob Robinson (robinson-special-jeux.franceserv.com) und Brendan J. Norman; guide_960.bin aus dem Release XR7 von MichaelB7/Stockfish. Eine Lizenz nennen die Quellen nicht.",
+        "en": "Books by Pawel Hase (chesspraga.cz), Rob Robinson (robinson-special-jeux.franceserv.com) and Brendan J. Norman; guide_960.bin from release XR7 of MichaelB7/Stockfish. The sources state no licence.",
+        "links": ["http://www.chesspraga.cz/spikebook.htm", "https://robinson-special-jeux.franceserv.com/famous-personnality.html"]
+      },
+      "note": "licence not stated by any source; included in data set full only",
+      "evidence": "no licence found: none is stated in books/**/#readme.txt, in the upstream Git history, on the two linked pages or in release XR7 of MichaelB7/Stockfish. The 21 files are passed on unchanged as part of the public upstream repository; that repository being under the GPL does not settle the rights of the authors of these books. Leaving them out: data set minimal (dataset in pin.json)"
+    },
+    {
+      "id": "rodent-personalities",
+      "kind": "free",
+      "name": "Rodent personalities (personalities/)",
+      "displayName": {"de": "Rodent-Persönlichkeiten (personalities/)", "en": "Rodent personalities (personalities/)"},
+      "version": "e8d84c8c, 39 files",
+      "spdx": "GPL-3.0-or-later",
+      "copyright": "Pawel Koziol, Bernhard C. Maerz, Rob Robinson, Brendan J. Norman",
+      "upstreamUrl": "https://github.com/nescitus/rodent-iv",
+      "embeddedIn": "rodent",
+      "attribution": {
+        "de": "Persönlichkeiten von Pawel Koziol, Rob Robinson und Brendan J. Norman, für Rodent IV umgesetzt von Bernhard C. Maerz. Die Namen bekannter Spieler bezeichnen nachgeahmte Spielstile; die Personen sind nicht beteiligt.",
+        "en": "Personalities by Pawel Koziol, Rob Robinson and Brendan J. Norman, converted for Rodent IV by Bernhard C. Maerz. Names of well-known players denote imitated playing styles; the persons are not involved.",
+        "links": []
+      },
+      "evidence": "author lines in the files; part of the upstream repository, whose LICENSE is the GPLv3; no separate licence statement for the personalities"
+    },
+    {
+      "id": "rodent-wordexp",
+      "kind": "free",
+      "name": "wordexp.h (own replacement header)",
+      "displayName": {"de": "wordexp.h (eigener Ersatz-Header)", "en": "wordexp.h (own replacement header)"},
+      "version": "this repository",
+      "spdx": "MIT",
+      "copyright": "Copyright (c) 2026 Johannes Kindler",
+      "embeddedIn": "rodent",
+      "voluntary": true,
+      "evidence": "own file rodent/compat/wordexp.h with an MIT header"
+    },
+    {
+      "id": "llvm-libcxx",
+      "kind": "free",
+      "name": "LLVM libc++/libc++abi",
+      "version": "NDK 30.0.16248370, llvm-project 9f872551d3c681d06fd303b36f16ed5c274735eb",
+      "spdx": "Apache-2.0 WITH LLVM-exception",
+      "licenceUrl": "https://github.com/llvm/llvm-project/blob/main/libcxx/LICENSE.TXT",
+      "upstreamUrl": "https://android.googlesource.com/toolchain/llvm-project",
+      "embeddedIn": "rodent",
+      "voluntary": true,
+      "note": "statically linked (-static-libstdc++); the LLVM policy requires no notice, this line is voluntary",
+      "evidence": "libcxx/LICENSE.TXT (Apache-2.0 WITH LLVM-exception), LLVM Developer Policy; no shared C++ library is needed (NEEDED: Bionic only)"
+    }
+  ]
+}

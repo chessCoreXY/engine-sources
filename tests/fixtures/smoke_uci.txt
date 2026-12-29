@@ -1,0 +1,15 @@
+Teststockfish 0 by test authors
+id name Stockfish 99 test
+id author test authors
+
+option name Threads type spin default 1 min 1 max 1024
+option name Hash type spin default 16 min 1 max 33554432
+option name MultiPV type spin default 1 min 1 max 256
+option name Ponder type check default false
+uciok
+readyok
+info string test line
+info depth 1 seldepth 2 multipv 1 score cp 10 nodes 20 nps 1000 time 1 pv e7e5
+info depth 2 seldepth 3 multipv 1 score cp 12 nodes 60 nps 1000 time 2 pv e7e5 g1f3
+bestmove e7e5 ponder g1f3
+exit=0

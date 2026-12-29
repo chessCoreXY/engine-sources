@@ -1,0 +1,40 @@
+{
+  "format": 1,
+  "tool": "tools/android_build.py",
+  "program": "stockfish",
+  "ndk_revision": "<ndk>",
+  "compiler": "<clang>",
+  "api": 24,
+  "commit": "<commit>",
+  "tree": "<tree>",
+  "dirty": false,
+  "flags": {
+    "cxx": ["-O2", "-DNDEBUG", "-fPIE", "-Isrc"],
+    "ld": ["-static-libstdc++", "-pie", "-Wl,-z,max-page-size=16384"],
+    "libs": ["-ldl"],
+    "strip": ["--strip-all"]
+  },
+  "sources": ["src/main.cpp", "src/misc.cpp"],
+  "abis": {
+    "arm64-v8a": {
+      "path": "arm64-v8a/libstockfish.so",
+      "size": 1000,
+      "sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+      "type": "DYN",
+      "machine": "aarch64",
+      "interpreter": "/system/bin/linker64",
+      "p_align": [16384],
+      "needed": ["libdl.so", "libm.so", "libc.so"]
+    },
+    "x86_64": {
+      "path": "x86_64/libstockfish.so",
+      "size": 2000,
+      "sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+      "type": "DYN",
+      "machine": "x86_64",
+      "interpreter": "/system/bin/linker64",
+      "p_align": [16384, 16384],
+      "needed": ["libdl.so", "libm.so", "libc.so"]
+    }
+  }
+}
