@@ -1,0 +1,115 @@
+{
+  "abis": {
+    "arm64-v8a": {
+      "elf": {
+        "align": 16384,
+        "interp": "/system/bin/linker64",
+        "machine": 183,
+        "needed": [
+          "libm.so",
+          "libdl.so",
+          "libc.so"
+        ],
+        "type": "DYN"
+      },
+      "flags": {
+        "cxx": "-O3 -std=c++14 -DNDEBUG -fno-rtti -finline-functions -w -pthread -fPIE -I<compat>",
+        "ld": "-pthread -static-libstdc++ -pie"
+      },
+      "path": "lib/arm64-v8a/librodent4.so",
+      "sha256": "6250eb6d2d2787dcd52ce33e22eafbadb50dd341941b99099444468957dde933",
+      "size": 813280
+    },
+    "x86_64": {
+      "elf": {
+        "align": 16384,
+        "interp": "/system/bin/linker64",
+        "machine": 62,
+        "needed": [
+          "libm.so",
+          "libdl.so",
+          "libc.so"
+        ],
+        "type": "DYN"
+      },
+      "flags": {
+        "cxx": "-O3 -std=c++14 -DNDEBUG -fno-rtti -finline-functions -w -pthread -msse4.1 -mpopcnt -fPIE -I<compat>",
+        "ld": "-pthread -static-libstdc++ -pie"
+      },
+      "path": "lib/x86_64/librodent4.so",
+      "sha256": "abf7e5ce9e847029fb7cf48c152e6de454a0a66df599d43d26d27b876151f073",
+      "size": 790880
+    }
+  },
+  "binary": "rodent4",
+  "data": {
+    "dataDir": "rodent4",
+    "files": 86,
+    "index": "f994561ba4f807db764f64e7977668445231eb8e05e759217fbd7c1b50a29867",
+    "size": 71593155,
+    "version": "2b1863760e3f36d3d777d4679c275f025dce0acdd4b83218061676b1e61a7ac1"
+  },
+  "dataset": "full",
+  "engine": "rodent",
+  "format": 1,
+  "licence": "GPL-3.0-or-later",
+  "needed": [
+    "libc.so",
+    "libm.so",
+    "libdl.so"
+  ],
+  "nets": {},
+  "patchedTree": "sha256:499a769e6faff9c5129850c6675a9655fda734fe74b738600fbc5de2b6a2947e",
+  "patches": [
+    {
+      "date": "2026-11-07",
+      "file": "patches/rodent-think-thread.patch",
+      "licence": "GPL-3.0-or-later",
+      "newline": "lf",
+      "sha256": "761058312a7024c0c8ddf9012d74e3c137104b825b13b916bdf9d6147a32b48b"
+    },
+    {
+      "date": "2026-11-07",
+      "file": "patches/rodent-stdin-eof.patch",
+      "licence": "GPL-3.0-or-later",
+      "newline": "lf",
+      "sha256": "18bc39f376f63f9b5214390dd882a0ff378ee8772b1082cd9551170b76048b2f"
+    },
+    {
+      "date": "2026-11-16",
+      "file": "patches/rodent-slowdown-clock.patch",
+      "licence": "GPL-3.0-or-later",
+      "newline": "lf",
+      "sha256": "7787fcdd9d8be0f66e9bfd6bec54a08309e49b8386cccb6238cfb5f3b95e5ac6"
+    },
+    {
+      "date": "2026-11-16",
+      "file": "patches/rodent-book-names.patch",
+      "licence": "GPL-3.0-or-later",
+      "newline": "lf",
+      "sha256": "b8078e9b2be82c7de72fd2a90234186ba4cd22c84f094b02c52cb519f7bf53b8"
+    }
+  ],
+  "recipe": {
+    "commit": "f5f3a554cd218b4f359a9204c00358d2c970a6a3",
+    "dirty": false,
+    "files": "sha256:e60091e5620865a4157fdc3f80d571bcb0b6ef8de1c4bec08b0157f5c409654c"
+  },
+  "source": {
+    "commit": "e8d84c8c8c189a1cf4eb27c578fc573af3b916d2",
+    "date": "2021-04-29",
+    "exclude": [
+      "mac/rodentIV"
+    ],
+    "keptTree": "e8243a294c88986b5bba45438e1313095cc70463",
+    "ref": "master",
+    "tree": "5d9acaa6f9125f3ef0dc1cf8275a4e6914d81340",
+    "url": "https://github.com/nescitus/rodent-iv.git"
+  },
+  "toolchain": {
+    "api": 24,
+    "clang": "Android (16134705, based on r574158c) clang version 21.0.0 (https://android.googlesource.com/toolchain/llvm-project 9f872551d3c681d06fd303b36f16ed5c274735eb)",
+    "host": "windows-x86_64",
+    "ndk": "30.0.16248370"
+  }
+}
