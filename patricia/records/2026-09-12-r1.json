@@ -1,0 +1,102 @@
+{
+  "abis": {
+    "arm64-v8a": {
+      "elf": {
+        "align": 16384,
+        "interp": "/system/bin/linker64",
+        "machine": 183,
+        "needed": [
+          "libm.so",
+          "libdl.so",
+          "libc.so"
+        ],
+        "type": "DYN"
+      },
+      "flags": {
+        "cxx": "-O3 -std=c++20 -ffast-math -pthread -DNDEBUG -fPIE",
+        "ld": "-pthread -static-libstdc++ -pie"
+      },
+      "path": "lib/arm64-v8a/libpatricia.so",
+      "sha256": "e1df0ff62ea827a10044a39a65230ad333e7ad9d23b9ff0b15945b85ccc37ad9",
+      "size": 5558008
+    },
+    "x86_64": {
+      "elf": {
+        "align": 16384,
+        "interp": "/system/bin/linker64",
+        "machine": 62,
+        "needed": [
+          "libm.so",
+          "libdl.so",
+          "libc.so"
+        ],
+        "type": "DYN"
+      },
+      "flags": {
+        "cxx": "-O3 -std=c++20 -ffast-math -pthread -DNDEBUG -msse4.1 -mpopcnt -fPIE",
+        "ld": "-pthread -static-libstdc++ -pie"
+      },
+      "path": "lib/x86_64/libpatricia.so",
+      "sha256": "82fbce8f548d989201b7bd7c3b80de3770551c18b7778624d234a1378176ad9a",
+      "size": 5551728
+    }
+  },
+  "binary": "patricia",
+  "engine": "patricia",
+  "format": 1,
+  "licence": "MIT",
+  "needed": [
+    "libc.so",
+    "libm.so",
+    "libdl.so"
+  ],
+  "nets": {},
+  "patchedTree": "sha256:2e76ee5e49576baaa493b85417ae1382cc4a75fdfd3bf1f48b024c2eeacaf868",
+  "patches": [
+    {
+      "date": "2026-11-07",
+      "file": "patches/patricia-stop-race.patch",
+      "licence": "MIT",
+      "newline": "crlf",
+      "sha256": "e707900ea2dd29c6c7e4bc4cfcec2eab9fea8c4cf95aaeb0cb5fe89721303e4c"
+    },
+    {
+      "date": "2026-11-07",
+      "file": "patches/patricia-quit-eof.patch",
+      "licence": "MIT",
+      "newline": "crlf",
+      "sha256": "19815fb5c88061283eb79521ec868df6a90744a41cada5f105adb83032e9b4de"
+    },
+    {
+      "date": "2026-11-16",
+      "file": "patches/patricia-go-nodes.patch",
+      "licence": "MIT",
+      "newline": "crlf",
+      "sha256": "ab9a457f72f93b5e9b4a21717f943dc2593a09c3f6a96fb3bcaf980f2f64db8e"
+    }
+  ],
+  "recipe": {
+    "commit": "451ede0c865d0fadbe3e3202f02652a2e1a67c0d",
+    "dirty": false,
+    "files": "sha256:dd13fa87063d94d331393766dd9728854806ac1327b35e7a34c7f767e549af63"
+  },
+  "source": {
+    "commit": "67d83d7056801cfab868872d27b99d192488a316",
+    "date": "2026-09-12",
+    "exclude": [
+      "gui/Patricia-Linux.zip",
+      "gui/Patricia-Windows.zip",
+      "Patricia_logo.png"
+    ],
+    "keptTree": "dae4c12b4b062a37f00fb965e8184d969bb9f8ed",
+    "ref": "main",
+    "tree": "cd61206c85d435312fbd45e234490739b508c408",
+    "url": "https://github.com/Adam-Kulju/Patricia.git"
+  },
+  "toolchain": {
+    "api": 24,
+    "clang": "Android (16134705, based on r574158c) clang version 21.0.0 (https://android.googlesource.com/toolchain/llvm-project 9f872551d3c681d06fd303b36f16ed5c274735eb)",
+    "host": "windows-x86_64",
+    "ndk": "30.0.16248370"
+  }
+}

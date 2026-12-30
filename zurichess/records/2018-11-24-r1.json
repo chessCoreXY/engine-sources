@@ -1,0 +1,86 @@
+{
+  "abis": {
+    "arm64-v8a": {
+      "elf": {
+        "align": 16384,
+        "interp": "/system/bin/linker64",
+        "machine": 183,
+        "needed": [
+          "liblog.so",
+          "libdl.so",
+          "libc.so"
+        ],
+        "type": "DYN"
+      },
+      "flags": {
+        "build": "-trimpath -ldflags=-s -w -linkmode=external -X main.buildTime=2018-11-24",
+        "env": {
+          "GOARM64": "v8.0"
+        }
+      },
+      "path": "lib/arm64-v8a/libzurichess.so",
+      "sha256": "d5eb74adafc18f2f2e14a8f31cab4c314949d2f63a5b83440d9313ed64954a67",
+      "size": 2640400
+    },
+    "x86_64": {
+      "elf": {
+        "align": 16384,
+        "interp": "/system/bin/linker64",
+        "machine": 62,
+        "needed": [
+          "liblog.so",
+          "libdl.so",
+          "libc.so"
+        ],
+        "type": "DYN"
+      },
+      "flags": {
+        "build": "-trimpath -ldflags=-s -w -linkmode=external -X main.buildTime=2018-11-24",
+        "env": {
+          "GOAMD64": "v2"
+        }
+      },
+      "path": "lib/x86_64/libzurichess.so",
+      "sha256": "e31d0f944ae2c1c81ab4428552ef44d6fb6694c4c5bdc0b888725a4649582b54",
+      "size": 2774640
+    }
+  },
+  "binary": "zurichess",
+  "engine": "zurichess",
+  "format": 1,
+  "licence": "BSD-3-Clause",
+  "modules": [
+    {
+      "goModH1": "h1:2sn0Md21W9Fj8hsujZHEdy+I8Y6Rd7fiFtc9f6UX78A=",
+      "h1": "h1:vtq0KLo13pW2nkri6s62mVFjdiKUWKRDUhTNSkhjvb8=",
+      "path": "bitbucket.org/zurichess/board",
+      "sha256": "c73cc4df934156af4a07ba4f77eed5f0dd25d02e72b5bff39dc40332abe8634e",
+      "version": "v1.0.0"
+    }
+  ],
+  "needed": [
+    "libc.so",
+    "libdl.so",
+    "liblog.so"
+  ],
+  "nets": {},
+  "recipe": {
+    "commit": "451ede0c865d0fadbe3e3202f02652a2e1a67c0d",
+    "dirty": false,
+    "files": "sha256:d309b18b2a53bed9f6e1f445d8ab31c81daa298905a6c76c1561ae22ba35b667"
+  },
+  "source": {
+    "commit": "ee20f164ad4adff42cfc32fc96cc927f1cd4a41e",
+    "date": "2018-11-24",
+    "ref": "master",
+    "tree": "8120321894eb227c826776ca58ae160bdc88e57c",
+    "url": "https://bitbucket.org/zurichess/zurichess.git"
+  },
+  "toolchain": {
+    "api": 24,
+    "clang": "Android (16134705, based on r574158c) clang version 21.0.0 (https://android.googlesource.com/toolchain/llvm-project 9f872551d3c681d06fd303b36f16ed5c274735eb)",
+    "go": "1.27.3",
+    "host": "windows-x86_64",
+    "ndk": "30.0.16248370"
+  }
+}

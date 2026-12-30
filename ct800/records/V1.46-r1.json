@@ -1,0 +1,84 @@
+{
+  "abis": {
+    "arm64-v8a": {
+      "elf": {
+        "align": 16384,
+        "interp": "/system/bin/linker64",
+        "machine": 183,
+        "needed": [
+          "libdl.so",
+          "libc.so"
+        ],
+        "type": "DYN"
+      },
+      "flags": {
+        "c": "-Wall -Wextra -Wstrict-prototypes -Wshadow -O2 -flto -std=c99 -fno-strict-aliasing -fno-strict-overflow -fno-common -ffunction-sections -fdata-sections -DNDEBUG -fPIE",
+        "ld": "-Wall -Wextra -Wstrict-prototypes -Wshadow -O2 -flto -std=c99 -fno-strict-aliasing -fno-strict-overflow -fno-common -ffunction-sections -fdata-sections -DNDEBUG -fPIE -fuse-ld=lld -pie -Wl,--gc-sections"
+      },
+      "path": "lib/arm64-v8a/libct800.so",
+      "sha256": "767fcfcc538a07b7e0882f5b81f96cbf959837e3af7379604d56a8e201bc7c6f",
+      "size": 308432
+    },
+    "x86_64": {
+      "elf": {
+        "align": 16384,
+        "interp": "/system/bin/linker64",
+        "machine": 62,
+        "needed": [
+          "libdl.so",
+          "libc.so"
+        ],
+        "type": "DYN"
+      },
+      "flags": {
+        "c": "-Wall -Wextra -Wstrict-prototypes -Wshadow -O2 -flto -std=c99 -fno-strict-aliasing -fno-strict-overflow -fno-common -ffunction-sections -fdata-sections -DNDEBUG -msse4.1 -mpopcnt -fPIE",
+        "ld": "-Wall -Wextra -Wstrict-prototypes -Wshadow -O2 -flto -std=c99 -fno-strict-aliasing -fno-strict-overflow -fno-common -ffunction-sections -fdata-sections -DNDEBUG -msse4.1 -mpopcnt -fPIE -fuse-ld=lld -pie -Wl,--gc-sections"
+      },
+      "path": "lib/x86_64/libct800.so",
+      "sha256": "09dbf9cf3c941e96c4e7794075985ba42265df51f50d5654be5a1b44117f2c3c",
+      "size": 323944
+    }
+  },
+  "binary": "ct800",
+  "engine": "ct800",
+  "format": 1,
+  "licence": "GPL-3.0-or-later",
+  "needed": [
+    "libc.so",
+    "libdl.so"
+  ],
+  "nets": {},
+  "recipe": {
+    "commit": "451ede0c865d0fadbe3e3202f02652a2e1a67c0d",
+    "dirty": false,
+    "files": "sha256:2e591902524411945a283a4c26a3f3ca1c0847d2a657c910fd2de01adb87f0db"
+  },
+  "source": {
+    "archive": "ct800-v1.46.zip",
+    "date": "2024-08-29",
+    "exclude": [
+      "binaries/*",
+      "documentation/*",
+      "source/application/*",
+      "source/tool_bin/*",
+      "source/make_ct800fw.*",
+      "source/arm-gcc-link.ld",
+      "tools/crctool/*",
+      "*.exe"
+    ],
+    "keptTree": "sha256:a609231c52ec573523fcbb0c0e77674ef4b0afb2c76f7f016769028a484b3e2e",
+    "kind": "zip",
+    "ref": "V1.46",
+    "root": "ct800-v1.46",
+    "sha256": "61647c7146fd8b3219c36dc987130d92be9f0fe37d494bb41aee192c930aa1c6",
+    "size": 4181011,
+    "tree": "sha256:3b19594f0d0a7c7b1754dc944d0b97db0a3c1e74e9f3abb6d6d021e8e52d9370",
+    "url": "https://www.ct800.net/downloads/ct800-v1.46.zip"
+  },
+  "toolchain": {
+    "api": 24,
+    "clang": "Android (16134705, based on r574158c) clang version 21.0.0 (https://android.googlesource.com/toolchain/llvm-project 9f872551d3c681d06fd303b36f16ed5c274735eb)",
+    "host": "windows-x86_64",
+    "ndk": "30.0.16248370"
+  }
+}
