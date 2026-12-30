@@ -1,0 +1,282 @@
+{
+  "engine": "maia3",
+  "binary": "maia3",
+  "licence": "AGPL-3.0-only",
+  "source": {
+    "kind": "git",
+    "url": "https://github.com/chessCoreXY/maia3-onnx-uci.git",
+    "ref": "v0.1.0",
+    "commit": "beeef8ada72383b5c5228d6317b9d7bba8f7d63e",
+    "tree": "ecb1325f78ec29aed91e53a92dec49d600bcd1ae",
+    "date": "2026-12-30",
+    "time": 1798669864
+  },
+  "copying": "LICENSE",
+  "nets": {},
+  "toolchain": {
+    "ndk": "30.0.16248370",
+    "clang": "Android (16134705, based on r574158c) clang version 21.0.0 (https://android.googlesource.com/toolchain/llvm-project 9f872551d3c681d06fd303b36f16ed5c274735eb)",
+    "api": 24
+  },
+  "abis": [
+    "arm64-v8a",
+    "x86_64"
+  ],
+  "needed": [
+    "libc.so",
+    "libdl.so",
+    "libm.so"
+  ],
+  "patches": [],
+  "runtime": {
+    "libonnxruntime.so": {
+      "kind": "library",
+      "minApi": 17,
+      "note": {
+        "de": "ONNX Runtime, zur Laufzeit per dlopen geladen (C-API 17, also ab 1.17); liegt neben dem Programm im selben jniLibs-Ordner. Eine App mit sherpa_onnx 1.13.8 hat sie schon; nie eine zweite dazulegen",
+        "en": "ONNX Runtime, loaded at run time with dlopen (C API 17, so 1.17 or newer); lies next to the program in the same jniLibs folder. An app with sherpa_onnx 1.13.8 has it already; never add a second one"
+      },
+      "choices": [
+        {
+          "id": "ort-1.28.2-sherpa",
+          "version": "1.28.2",
+          "versionSymbol": "VERS_1.28.2",
+          "from": "sherpa_onnx_android_arm64 / sherpa_onnx_android_x86_64 1.13.8 (pub.dev), android/src/main/jniLibs/<abi>/libonnxruntime.so",
+          "abis": {
+            "arm64-v8a": {
+              "size": 22249560,
+              "sha256": "33847ad43bffe204699fd4a27f7f3603452a8cdaf2f9a44983a0bc31ffcf2da1"
+            },
+            "x86_64": {
+              "size": 25581120,
+              "sha256": "087e84297cad64acb823c3d901d6e0cc934e91add7cdb20da802cd1c0bea5c3e"
+            }
+          }
+        }
+      ]
+    },
+    "maia3-5m.onnx": {
+      "kind": "model",
+      "size": 21000383,
+      "sha256": "bc870aed326c8482e8e204f65758a1d1e63f218848904bae11e4bcd645fe3afe",
+      "from": "tools/export_onnx.py of the source tree from the checkpoint UofTCSSLab/Maia3-5M @ b6559de2; the description text in the file was replaced on 2026-12-30 with tools/set_description.py (models/models.json)"
+    },
+    "maia3-79m.onnx": {
+      "kind": "model",
+      "size": 311749766,
+      "sha256": "d7a54e5a8b6893dcf197e6f2cef0065e1753833a5d8ee03b62f56d6b9eaf701f",
+      "from": "tools/export_onnx.py of the source tree from the checkpoint UofTCSSLab/Maia3-79M @ a107d6ce; the description text in the file was replaced on 2026-12-30 with tools/set_description.py (models/models.json)"
+    }
+  },
+  "companionSources": [
+    {
+      "id": "maia3-upstream-src",
+      "name": "maia3 (UofT CSSLab) @ 1e13597c, source archive",
+      "url": "https://github.com/chessCoreXY/maia3-onnx-uci/releases/download/v0.1.0/maia3-1e13597c.tar.gz",
+      "upstreamUrl": "https://github.com/CSSLab/maia3/tree/1e13597c42d4858b7cfd7cfdae01e297263364b2",
+      "size": 67102,
+      "sha256": "d29b9ddf3ba78626a1cb63908375aeacd0dda6e6cf8eb5fdcef9df3026aa9048",
+      "for": [
+        "maia3-upstream"
+      ],
+      "note": {
+        "de": "Original, von dem das Programm abgeleitet ist; die Werkzeuge der Umwandlung brauchen es",
+        "en": "the original the program is derived from; the conversion tools need it"
+      }
+    },
+    {
+      "id": "maia3-5m-checkpoint",
+      "name": "Maia3-5M checkpoint maia3-5m.pt",
+      "url": "https://github.com/chessCoreXY/maia3-onnx-uci/releases/download/v0.1.0/maia3-5m.pt",
+      "upstreamUrl": "https://huggingface.co/UofTCSSLab/Maia3-5M/blob/b6559de2398d7140b985f28fd2c19fb5e47ddabe/maia3-5m.pt",
+      "size": 20968049,
+      "sha256": "ba14208b2992d85502f5fb501934abf6aaaeb355e9f3fdf90e326911f562524f",
+      "for": [
+        "maia3-5m-weights"
+      ],
+      "note": {
+        "de": "Ausgangsdatei von maia3-5m.onnx (Umwandlung mit tools/export_onnx.py des Quellbaums)",
+        "en": "source file of maia3-5m.onnx (converted with tools/export_onnx.py of the source tree)"
+      }
+    },
+    {
+      "id": "maia3-79m-checkpoint",
+      "name": "Maia3-79M checkpoint maia3-79m.pt",
+      "url": "https://github.com/chessCoreXY/maia3-onnx-uci/releases/download/v0.1.0/maia3-79m.pt",
+      "upstreamUrl": "https://huggingface.co/UofTCSSLab/Maia3-79M/blob/a107d6ceb7b298cb04ae1da4edffe2939858b894/maia3-79m.pt",
+      "size": 315651851,
+      "sha256": "3fc6181d5db789b45a15305732148757ae74efa3e0028e81ba335b462dac45c2",
+      "for": [
+        "maia3-79m-weights"
+      ],
+      "note": {
+        "de": "Ausgangsdatei von maia3-79m.onnx (Umwandlung mit tools/export_onnx.py des Quellbaums)",
+        "en": "source file of maia3-79m.onnx (converted with tools/export_onnx.py of the source tree)"
+      }
+    },
+    {
+      "id": "maia3-5m-onnx",
+      "name": "maia3-5m.onnx (converted model)",
+      "url": "https://github.com/chessCoreXY/maia3-onnx-uci/releases/download/v0.1.0/maia3-5m.onnx",
+      "size": 21000383,
+      "sha256": "bc870aed326c8482e8e204f65758a1d1e63f218848904bae11e4bcd645fe3afe",
+      "for": [
+        "maia3-5m-weights",
+        "maia3-5m.onnx"
+      ],
+      "note": {
+        "de": "die umgewandelte Datei selbst, dieselbe wie maia3-5m.onnx im App-Paket",
+        "en": "the converted file itself, the same as maia3-5m.onnx in the app package"
+      }
+    },
+    {
+      "id": "maia3-79m-onnx",
+      "name": "maia3-79m.onnx (converted model)",
+      "url": "https://github.com/chessCoreXY/maia3-onnx-uci/releases/download/v0.1.0/maia3-79m.onnx",
+      "size": 311749766,
+      "sha256": "d7a54e5a8b6893dcf197e6f2cef0065e1753833a5d8ee03b62f56d6b9eaf701f",
+      "for": [
+        "maia3-79m-weights",
+        "maia3-79m.onnx"
+      ],
+      "note": {
+        "de": "die umgewandelte Datei selbst, dieselbe wie maia3-79m.onnx im App-Paket",
+        "en": "the converted file itself, the same as maia3-79m.onnx in the app package"
+      }
+    },
+    {
+      "id": "onnxruntime-1.28.2-src",
+      "name": "ONNX Runtime 1.28.2, sources with the dependencies and the way the library was built",
+      "url": "https://github.com/chessCoreXY/maia3-onnx-uci/releases/download/v0.1.0/onnxruntime-1.28.2-src.tar.gz",
+      "upstreamUrl": "https://github.com/microsoft/onnxruntime/tree/v1.28.2",
+      "size": 322791112,
+      "sha256": "63c0c3ae3b768ceb77940063a71009ce57366390617b9c5fa688c15f4c368dec",
+      "for": [
+        "onnxruntime"
+      ],
+      "note": {
+        "de": "Quellen der libonnxruntime.so aus sherpa_onnx 1.13.8: ONNX Runtime v1.28.2, die Abhängigkeiten aus cmake/deps.txt und der Bauweg der Bibliothek",
+        "en": "sources of the libonnxruntime.so from sherpa_onnx 1.13.8: ONNX Runtime v1.28.2, the dependencies from cmake/deps.txt and the way the library was built"
+      }
+    }
+  ],
+  "components": [
+    {
+      "id": "maia3-onnx-uci",
+      "kind": "copyleft",
+      "name": "maia3-onnx-uci",
+      "display": "maia3-onnx-uci 0.1.0 (Maia 3)",
+      "version": "v0.1.0 (beeef8ad)",
+      "spdx": "AGPL-3.0-only",
+      "copyright": "Copyright (c) 2026 Johannes Kindler",
+      "licenceFile": "licenses/AGPL-3.0.txt",
+      "licenceFileSha256": "8486a10c4393cee1c25392769ddd3b2d6c242d6ec7928e1414efff7dfb2f07ef",
+      "licenceFileUpstream": "LICENSE",
+      "upstreamUrl": "https://github.com/chessCoreXY/maia3-onnx-uci",
+      "protocol": "UCI",
+      "project": {
+        "de": "dem CSSLab der University of Toronto (maia3)",
+        "en": "the CSSLab of the University of Toronto (maia3)"
+      },
+      "modified": false,
+      "evidence": "LICENSE in the tree is the AGPL-3.0 text (34,523 B, sha256 8486a10c…2f07ef, the same as LICENSE of maia3 at commit 1e13597c); header 'SPDX-License-Identifier: AGPL-3.0-only' in 186 of 207 files at the pinned commit (nothing left out); the files without a header are named in REUSE.toml of the program (AGPL-3.0-only; third_party/onnxruntime/: MIT); LICENSES/AGPL-3.0-only.txt is byte-identical to LICENSE"
+    },
+    {
+      "id": "maia3-upstream",
+      "kind": "free",
+      "name": "maia3 (UofT CSSLab)",
+      "version": "1e13597c42d4858b7cfd7cfdae01e297263364b2",
+      "spdx": "AGPL-3.0-only",
+      "upstreamUrl": "https://github.com/CSSLab/maia3",
+      "attribution": {
+        "de": "Das Programm ist eine inoffizielle Neufassung in C++ des UCI-Programms von maia3 (UofT CSSLab, University of Toronto); Abweichungen stehen im README des Programms.",
+        "en": "The program is an unofficial C++ rewrite of the UCI program of maia3 (UofT CSSLab, University of Toronto); the deviations are listed in the program's README."
+      },
+      "evidence": "LICENSE of maia3 at commit 1e13597c is the AGPL-3.0 text (sha256 8486a10c…2f07ef), pyproject.toml has license = {file = \"LICENSE\"}; nothing says 'or later', and AGPL-3.0-only fits either reading"
+    },
+    {
+      "id": "maia3-5m-weights",
+      "kind": "free",
+      "name": "Maia3-5M (Gewichte / weights, maia3-5m.onnx)",
+      "version": "UofTCSSLab/Maia3-5M @ b6559de2; maia3-5m.onnx sha256 bc870aed…45fe3afe",
+      "spdx": "AGPL-3.0-only",
+      "copyright": "UofT CSSLab",
+      "upstreamUrl": "https://huggingface.co/UofTCSSLab/Maia3-5M",
+      "sameTermsAs": "maia3-onnx-uci",
+      "for": [
+        "maia3-5m.onnx"
+      ],
+      "attribution": {
+        "de": "Gewichte von UofT CSSLab; am 06.11.2026 ohne Änderung der Gewichte nach ONNX umgewandelt (RMSNorm als Formel, Umwandlungs-Logits als Broadcast, ohne Ponder-Kopf, ohne 97. Eingabespalte); am 30.12.2026 wurde nur der Beschreibungstext in der Datei ersetzt.",
+        "en": "Weights by UofT CSSLab; converted to ONNX on 2026-11-06 without changing the weights (RMSNorm as a formula, promotion logits as a broadcast, without the ponder head, without the 97th input column); on 2026-12-30 only the description text in the file was replaced.",
+        "links": [
+          "https://huggingface.co/UofTCSSLab/Maia3-5M/tree/b6559de2398d7140b985f28fd2c19fb5e47ddabe"
+        ]
+      },
+      "evidence": "the model card of the 5M model refers to the maia3 repository (AGPL-3.0); the CC BY 4.0 on the card is only for the article"
+    },
+    {
+      "id": "maia3-79m-weights",
+      "kind": "free",
+      "name": "Maia3-79M (Gewichte / weights, maia3-79m.onnx)",
+      "version": "UofTCSSLab/Maia3-79M @ a107d6ce; maia3-79m.onnx sha256 d7a54e5a…9eaf701f",
+      "spdx": "AGPL-3.0-only",
+      "copyright": "UofT CSSLab",
+      "upstreamUrl": "https://huggingface.co/UofTCSSLab/Maia3-79M",
+      "sameTermsAs": "maia3-onnx-uci",
+      "for": [
+        "maia3-79m.onnx"
+      ],
+      "attribution": {
+        "de": "Gewichte von UofT CSSLab; am 06.11.2026 ohne Änderung der Gewichte nach ONNX umgewandelt (wie bei Maia3-5M); am 30.12.2026 wurde nur der Beschreibungstext in der Datei ersetzt.",
+        "en": "Weights by UofT CSSLab; converted to ONNX on 2026-11-06 without changing the weights (as for Maia3-5M); on 2026-12-30 only the description text in the file was replaced.",
+        "links": [
+          "https://huggingface.co/UofTCSSLab/Maia3-79M/tree/a107d6ceb7b298cb04ae1da4edffe2939858b894"
+        ]
+      },
+      "evidence": "the model card of the 79M model says 'AGPLv3'"
+    },
+    {
+      "id": "onnxruntime",
+      "kind": "free",
+      "name": "ONNX Runtime (libonnxruntime.so)",
+      "version": "1.28.2 (sherpa_onnx 1.13.8)",
+      "spdx": "MIT",
+      "copyright": "Copyright (c) Microsoft Corporation",
+      "licenceFile": "licenses/onnxruntime-MIT.txt",
+      "licenceFileSha256": "2f07c72751aed99790b8a4869cf2311df85a860b22ded05fa22803587a48922c",
+      "upstreamUrl": "https://github.com/microsoft/onnxruntime/tree/v1.28.2",
+      "note": "separate library in the app package, loaded by the program at run time (not linked)",
+      "evidence": "LICENSE of microsoft/onnxruntime at tag v1.28.2 (MIT, Copyright (c) Microsoft Corporation), with LF byte-identical to licenses/onnxruntime-MIT.txt; size and CRC-32 of both libraries equal those in onnxruntime-android-1.28.2.zip of the release v1.28.2 of csukuangfj/onnxruntime-libs, built there from microsoft/onnxruntime v1.28.2 (run 33892225094 of 2026-09-04, commit bb069649) with NDK r27d; both libraries contain 'ORT Build Info: git-branch=HEAD, git-commit-id=33ca962', the commit of that tag"
+    },
+    {
+      "id": "onnxruntime-notices",
+      "kind": "free",
+      "name": "ONNX Runtime 1.28.2, ThirdPartyNotices.txt",
+      "version": "1.28.2",
+      "spdx": "LicenseRef-ONNXRuntime-ThirdPartyNotices",
+      "licenceName": {
+        "de": "Lizenzen der Drittkomponenten von ONNX Runtime, Texte in ThirdPartyNotices.txt",
+        "en": "licences of the third-party components of ONNX Runtime, texts in ThirdPartyNotices.txt"
+      },
+      "upstreamUrl": "https://github.com/microsoft/onnxruntime/blob/v1.28.2/ThirdPartyNotices.txt",
+      "embeddedIn": "onnxruntime",
+      "licenceFile": "licenses/onnxruntime-ThirdPartyNotices.txt",
+      "licenceFileSha256": "0e07b95f3a8d6230037707c5c4a2b554d12c4cb67369669ac255635528ffcee2",
+      "evidence": "ThirdPartyNotices.txt of microsoft/onnxruntime at tag v1.28.2, unmodified (325,054 B)"
+    },
+    {
+      "id": "llvm-libcxx",
+      "kind": "free",
+      "name": "LLVM libc++/libc++abi",
+      "version": "NDK 30.0.16248370, llvm-project 9f872551d3c681d06fd303b36f16ed5c274735eb",
+      "spdx": "Apache-2.0 WITH LLVM-exception",
+      "licenceUrl": "https://github.com/llvm/llvm-project/blob/main/libcxx/LICENSE.TXT",
+      "upstreamUrl": "https://android.googlesource.com/toolchain/llvm-project",
+      "embeddedIn": "maia3-onnx-uci",
+      "voluntary": true,
+      "note": "statically linked (-static-libstdc++); the LLVM policy requires no notice, this line is voluntary",
+      "evidence": "libcxx/LICENSE.TXT (Apache-2.0 WITH LLVM-exception), LLVM Developer Policy"
+    }
+  ]
+}

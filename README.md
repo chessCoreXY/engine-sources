@@ -9,7 +9,8 @@ apps. For each engine the repository contains the pinned state of the upstream s
 the licence texts and the build records. The upstream sources themselves are not copied into the repository: a build
 downloads them and checks them against the pin. Each [release](https://github.com/chessCoreXY/engine-sources/releases)
 is one build of one engine and has a source package that contains everything, including the upstream sources, the net
-and the run-time data.
+and the run-time data. For Maia 3 the large files (models, checkpoints, sources of ONNX Runtime) are attached to the
+release of the program instead, see [Maia 3](#maia-3).
 
 The engines are standalone programs. An app starts them as separate processes and talks to them over stdin and stdout
 (UCI protocol).
@@ -27,13 +28,33 @@ This is not an official repository of the engine projects and is not affiliated 
 | `texel/` | Texel 1.12 | [peterosterlund2/texel](https://github.com/peterosterlund2/texel), tag `1.12`, commit `bd5698c67f3c1841db623296cfd49d4a37abd5a3` | `texel` | `<abi>/libtexel.so` |
 | `patricia/` | Patricia 5.1 (2026-09-12) | [Adam-Kulju/Patricia](https://github.com/Adam-Kulju/Patricia), commit `67d83d7056801cfab868872d27b99d192488a316` | `patricia` | `<abi>/libpatricia.so` |
 | `zurichess/` | Zurichess nidwalden (2018-11-24) | [zurichess/zurichess](https://bitbucket.org/zurichess/zurichess) on Bitbucket, commit `ee20f164ad4adff42cfc32fc96cc927f1cd4a41e` | `zurichess` | `<abi>/libzurichess.so` |
+| `maia3/` | maia3-onnx-uci 0.1.0 (Maia 3, unofficial) | [chessCoreXY/maia3-onnx-uci](https://github.com/chessCoreXY/maia3-onnx-uci), tag `v0.1.0`, commit `beeef8ada72383b5c5228d6317b9d7bba8f7d63e` | `maia3` | `<abi>/libmaia3.so` |
 
 ABIs: `arm64-v8a` and `x86_64`.
+
+### Maia 3
+
+`maia3-onnx-uci` is an unofficial UCI program for the Maia 3 models of the CSSLab of the University of Toronto
+([CSSLab/maia3](https://github.com/CSSLab/maia3)); it is not affiliated with or endorsed by its authors. The program
+does not contain the net. At run time it loads two more files, which an app ships next to it:
+
+- **ONNX Runtime** as `libonnxruntime.so`: version 1.28.2 as contained in the package sherpa_onnx 1.13.8, built by
+  [csukuangfj/onnxruntime-libs](https://github.com/csukuangfj/onnxruntime-libs) from tag `v1.28.2` of
+  [microsoft/onnxruntime](https://github.com/microsoft/onnxruntime); the only change is that the setting `SOVERSION`
+  was removed from `cmake/onnxruntime.cmake`
+- **a model**: `maia3-5m.onnx` (21.0 MB) or `maia3-79m.onnx` (311.7 MB), converted from the published checkpoints without
+  changing the weights
+
+The source offer for Maia 3 therefore has more parts than the source package here. The other parts are attached to the
+[release v0.1.0](https://github.com/chessCoreXY/maia3-onnx-uci/releases/tag/v0.1.0) of the program: the sources of ONNX
+Runtime 1.28.2 with their dependencies, the checkpoints, the converted models and the source of maia3. Name, size and
+sha256 of each file are listed under `companionSources` in [`maia3/pin.json`](maia3/pin.json) and in `NOTICE` of the
+source package.
 
 ## Changes to the engines
 
 **Stockfish** is built from the unmodified sources, with the unmodified default net. **Fairy-Stockfish** (without a
-net), **CT800**, **Texel** and **Zurichess** are built from unmodified sources as well.
+net), **CT800**, **Texel**, **Zurichess** and **maia3-onnx-uci** are built from unmodified sources as well.
 
 **Rodent IV** is modified. Each change is a file with its date, its reason and its measurements:
 
@@ -84,12 +105,13 @@ The programs are then in `<engine>/out/jniLibs/<abi>/`, the run-time data of Rod
 downloads the pinned sources (for Stockfish also the net, about 98.5 MB) into `.cache/`. To compare a build with a
 published record, add `--reference <engine>/records/<record>.json --strict`. The records were made with the NDK for
 Windows. With the NDK for Linux Rodent IV is byte-identical; Stockfish differs in one embedded text, the version line of
-the compiler (details in [`stockfish/BUILD.md`](stockfish/BUILD.md)). The other five engines have not been built with
+the compiler (details in [`stockfish/BUILD.md`](stockfish/BUILD.md)). The other six engines have not been built with
 the NDK for Linux yet; Fairy-Stockfish embeds the same version line.
 
 Building from a source package works without a network; the package contains the instructions as `BUILD.md`
 ([Stockfish](stockfish/BUILD.md), [Rodent IV](rodent/BUILD.md), [Fairy-Stockfish](fairystockfish/BUILD.md),
-[CT800](ct800/BUILD.md), [Texel](texel/BUILD.md), [Patricia](patricia/BUILD.md), [Zurichess](zurichess/BUILD.md)).
+[CT800](ct800/BUILD.md), [Texel](texel/BUILD.md), [Patricia](patricia/BUILD.md), [Zurichess](zurichess/BUILD.md),
+[Maia 3](maia3/BUILD.md)).
 
 Tests of the tool (no network and no device needed):
 
@@ -111,6 +133,8 @@ The messages and code comments of the tool are in German; the instructions, patc
 | Texel | GPL-3.0-or-later; Gaviota probing code: MIT; LZMA decoder: public domain; Syzygy probing code: free without restrictions; `incbin`: Unlicense |
 | Patricia and the patches in `patricia/patches/` | MIT; the program as a whole also GPL-3.0-or-later, see below; Fathom: MIT; `incbin`: Unlicense |
 | Zurichess and its module `board` | BSD-3-Clause; Go runtime in the program: BSD-3-Clause and, on x86_64, one file under MIT |
+| maia3-onnx-uci (Maia 3) and the models Maia3-5M and Maia3-79M | AGPL-3.0-only; the models are by UofT CSSLab |
+| ONNX Runtime, a separate library next to Maia 3 | MIT; parts of third parties under their own licences, listed in `maia3/licenses/onnxruntime-ThirdPartyNotices.txt` |
 | LLVM libc++, in all programs except CT800 and Zurichess | Apache-2.0 WITH LLVM-exception |
 | The tool, the recipes, `rodent/compat/wordexp.h` and all other files of this repository | MIT, see [`LICENSE`](LICENSE) |
 
