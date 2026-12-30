@@ -1,0 +1,67 @@
+{
+  "engine": "ct800",
+  "binary": "ct800",
+  "licence": "GPL-3.0-or-later",
+  "source": {
+    "kind": "zip",
+    "url": "https://www.ct800.net/downloads/ct800-v1.46.zip",
+    "ref": "V1.46",
+    "archive": "ct800-v1.46.zip",
+    "size": 4181011,
+    "sha256": "61647c7146fd8b3219c36dc987130d92be9f0fe37d494bb41aee192c930aa1c6",
+    "root": "ct800-v1.46",
+    "tree": "sha256:3b19594f0d0a7c7b1754dc944d0b97db0a3c1e74e9f3abb6d6d021e8e52d9370",
+    "date": "2024-08-29",
+    "time": 1724942484,
+    "exclude": ["binaries/*", "documentation/*", "source/application/*", "source/tool_bin/*",
+                "source/make_ct800fw.*", "source/arm-gcc-link.ld", "tools/crctool/*", "*.exe"],
+    "keptTree": "sha256:a609231c52ec573523fcbb0c0e77674ef4b0afb2c76f7f016769028a484b3e2e",
+    "excludeNote": {
+      "de": "Das Zip enthält fremde Schriften (darunter WEBDINGS.TTF von Microsoft, deren Weitergabe verboten ist), eine fremde UCI-Beschreibung ohne Lizenzangabe, fertige Programme und die Firmware für STM32. Für den Bau des UCI-Programms braucht man nichts davon; darum fehlen diese Dateien hier, und das Zip selbst liegt nicht bei.",
+      "en": "The zip contains third-party fonts (among them Microsoft's WEBDINGS.TTF, which may not be redistributed), a third-party UCI description without a licence statement, prebuilt programs and the STM32 firmware. None of them is needed to build the UCI program; they are left out here, and the zip itself is not included."
+    }
+  },
+  "copying": "COPYING.txt",
+  "toolchain": {
+    "ndk": "30.0.16248370",
+    "clang": "Android (16134705, based on r574158c) clang version 21.0.0 (https://android.googlesource.com/toolchain/llvm-project 9f872551d3c681d06fd303b36f16ed5c274735eb)",
+    "api": 24
+  },
+  "abis": ["arm64-v8a", "x86_64"],
+  "needed": ["libc.so", "libdl.so"],
+  "patches": [],
+  "components": [
+    {
+      "id": "ct800",
+      "kind": "copyleft",
+      "name": "CT800",
+      "display": "CT800 V1.46",
+      "version": "V1.46 (zip sha256 61647c71)",
+      "spdx": "GPL-3.0-or-later",
+      "copyright": "Copyright (C) 2015-2024 Rasmus Althoff; Copyright (C) 2010-2014 George Georgopoulos (NG-Play); Copyright (C) 2015 Marcel van Kervinck (KPK)",
+      "licenceFile": "licenses/GPL-3.0.txt",
+      "licenceFileSha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
+      "licenceFileUpstream": "COPYING.txt",
+      "upstreamUrl": "https://www.ct800.net/",
+      "authorsFile": "AUTHORS.txt",
+      "protocol": "UCI",
+      "project": {"de": "dem CT800-Projekt", "en": "the CT800 project"},
+      "modified": false,
+      "evidence": "readme.txt and 17 of 19 file headers in source/application-uci 'version 3 of the License, or (at your option) any later version', the two generated tables bookdata.c and kpk_table.c with SPDX GPL-3.0-or-later; COPYING.txt with LF is the GPLv3 text (sha256 8ceb4b9e…eb65b903). CT800 is derived from NG-Play 9.86 by George Georgopoulos; his permission is the note in the header of play.c (copying and deriving is free if the copyright is mentioned and the new code stays open source), a separate formal licence of NG-Play is not known"
+    },
+    {
+      "id": "pfkpk",
+      "kind": "free",
+      "name": "pfkpk (KPK endgame table)",
+      "version": "in the CT800 zip V1.46 (tools/kpk)",
+      "spdx": "BSD-2-Clause",
+      "copyright": "Copyright (C) 2015, Marcel van Kervinck",
+      "licenceFile": "licenses/BSD-2-Clause-pfkpk.txt",
+      "licenceFileSha256": "9825ab648a1172fdec22a5a177e8464a65f731adc6d260dbae600087bdfe665f",
+      "licenceFileUpstream": "tools/kpk/LICENSE",
+      "upstreamUrl": "https://www.ct800.net/",
+      "embeddedIn": "ct800",
+      "evidence": "tools/kpk/LICENSE (BSD-2-Clause) and the same text in the header of source/application-uci/kpk.c; table kpk_table.c in the program (symbol kpk_dat)"
+    }
+  ]
+}

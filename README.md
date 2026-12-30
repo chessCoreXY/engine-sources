@@ -22,12 +22,18 @@ This is not an official repository of the engine projects and is not affiliated 
 |---|---|---|---|---|
 | `stockfish/` | Stockfish 19 | [official-stockfish/Stockfish](https://github.com/official-stockfish/Stockfish), tag `sf_19`, commit `edb0d9db6731067ec50ce619ff372b463bc4dd5d` | `stockfish` | `<abi>/libstockfish.so` |
 | `rodent/` | Rodent IV 0.33 | [nescitus/rodent-iv](https://github.com/nescitus/rodent-iv), commit `e8d84c8c8c189a1cf4eb27c578fc573af3b916d2` | `rodent4` | `<abi>/librodent4.so` |
+| `fairystockfish/` | Fairy-Stockfish (2026-11-05) | [fairy-stockfish/Fairy-Stockfish](https://github.com/fairy-stockfish/Fairy-Stockfish), commit `4e3d0147d5b8da1b780a29f0b3e1d24311d028fa` | `fairystockfish` | `<abi>/libfairystockfish.so` |
+| `ct800/` | CT800 V1.46 | [ct800.net](https://www.ct800.net/), `ct800-v1.46.zip`, sha256 `61647c7146fd8b3219c36dc987130d92be9f0fe37d494bb41aee192c930aa1c6` | `ct800` | `<abi>/libct800.so` |
+| `texel/` | Texel 1.12 | [peterosterlund2/texel](https://github.com/peterosterlund2/texel), tag `1.12`, commit `bd5698c67f3c1841db623296cfd49d4a37abd5a3` | `texel` | `<abi>/libtexel.so` |
+| `patricia/` | Patricia 5.1 (2026-09-12) | [Adam-Kulju/Patricia](https://github.com/Adam-Kulju/Patricia), commit `67d83d7056801cfab868872d27b99d192488a316` | `patricia` | `<abi>/libpatricia.so` |
+| `zurichess/` | Zurichess nidwalden (2018-11-24) | [zurichess/zurichess](https://bitbucket.org/zurichess/zurichess) on Bitbucket, commit `ee20f164ad4adff42cfc32fc96cc927f1cd4a41e` | `zurichess` | `<abi>/libzurichess.so` |
 
 ABIs: `arm64-v8a` and `x86_64`.
 
 ## Changes to the engines
 
-**Stockfish** is built from the unmodified sources, with the unmodified default net.
+**Stockfish** is built from the unmodified sources, with the unmodified default net. **Fairy-Stockfish** (without a
+net), **CT800**, **Texel** and **Zurichess** are built from unmodified sources as well.
 
 **Rodent IV** is modified. Each change is a file with its date, its reason and its measurements:
 
@@ -40,7 +46,18 @@ ABIs: `arm64-v8a` and `x86_64`.
   its exact spelling (data only)
 - [`wordexp.h`](rodent/compat/wordexp.h): a replacement for a header that Android does not have
 
-The prebuilt macOS program `mac/rodentIV` of the upstream repository is left out.
+**Patricia** is modified:
+
+- [`patricia-stop-race.patch`](patricia/patches/patricia-stop-race.patch): a `stop` right after `go` is no longer lost
+- [`patricia-quit-eof.patch`](patricia/patches/patricia-quit-eof.patch): `quit` and the end of input stop a running
+  search first (fixes a crash)
+- [`patricia-go-nodes.patch`](patricia/patches/patricia-go-nodes.patch): `go nodes` without a time limit ends after the
+  nodes (fixes an integer overflow)
+
+**Files left out.** Some files of the upstream projects are not needed for the build and are not passed on; each source
+package lists them with the reason in `OMITTED`: the prebuilt macOS program of Rodent IV, two archives with prebuilt
+programs and the logo of Patricia, a font in Texel, and fonts, documentation, prebuilt programs and the STM32 firmware
+in the zip of CT800.
 
 ## Building
 
@@ -50,23 +67,29 @@ Needed:
 - Git
 - Android NDK 30.0.16248370 (r30), found through `--ndk <folder>`, `--sdk <folder>`, `ANDROID_HOME`,
   `ANDROID_SDK_ROOT` or the default folder of the Android SDK
+- only for Texel: CMake 3.22.1 with Ninja from the Android SDK (package `cmake;3.22.1`)
+- only for Zurichess: Go 1.27.3 from https://go.dev/dl/, found through `--go <folder>`, `.cache/_go/go1.27.3/go`,
+  `GOROOT` or `PATH`
 
 In the folder of the repository (on Linux and macOS `python3`):
 
 ```
 python -I -B es.py doctor
 python -I -B es.py build stockfish
-python -I -B es.py build rodent
 ```
+
+The other engines are built the same way with the name of their folder.
 
 The programs are then in `<engine>/out/jniLibs/<abi>/`, the run-time data of Rodent IV in `rodent/out/data/`. A build
 downloads the pinned sources (for Stockfish also the net, about 98.5 MB) into `.cache/`. To compare a build with a
 published record, add `--reference <engine>/records/<record>.json --strict`. The records were made with the NDK for
 Windows. With the NDK for Linux Rodent IV is byte-identical; Stockfish differs in one embedded text, the version line of
-the compiler (details in [`stockfish/BUILD.md`](stockfish/BUILD.md)).
+the compiler (details in [`stockfish/BUILD.md`](stockfish/BUILD.md)). The other five engines have not been built with
+the NDK for Linux yet; Fairy-Stockfish embeds the same version line.
 
 Building from a source package works without a network; the package contains the instructions as `BUILD.md`
-([Stockfish](stockfish/BUILD.md), [Rodent IV](rodent/BUILD.md)).
+([Stockfish](stockfish/BUILD.md), [Rodent IV](rodent/BUILD.md), [Fairy-Stockfish](fairystockfish/BUILD.md),
+[CT800](ct800/BUILD.md), [Texel](texel/BUILD.md), [Patricia](patricia/BUILD.md), [Zurichess](zurichess/BUILD.md)).
 
 Tests of the tool (no network and no device needed):
 
@@ -83,6 +106,12 @@ The messages and code comments of the tool are in German; the instructions, patc
 | Stockfish | GPL-3.0-or-later; net `nn-1a298aa575a0.nnue`: CC0-1.0; `incbin`: Unlicense |
 | Rodent IV and the patches in `rodent/patches/` | GPL-3.0-or-later; `magicmoves` in the sources: Zlib |
 | Third-party opening books in the data set `full` of Rodent IV | no licence stated, see below |
+| Fairy-Stockfish | GPL-3.0-or-later; `incbin`: Unlicense |
+| CT800 | GPL-3.0-or-later; endgame table `pfkpk`: BSD-2-Clause |
+| Texel | GPL-3.0-or-later; Gaviota probing code: MIT; LZMA decoder: public domain; Syzygy probing code: free without restrictions; `incbin`: Unlicense |
+| Patricia and the patches in `patricia/patches/` | MIT; the program as a whole also GPL-3.0-or-later, see below; Fathom: MIT; `incbin`: Unlicense |
+| Zurichess and its module `board` | BSD-3-Clause; Go runtime in the program: BSD-3-Clause and, on x86_64, one file under MIT |
+| LLVM libc++, in all programs except CT800 and Zurichess | Apache-2.0 WITH LLVM-exception |
 | The tool, the recipes, `rodent/compat/wordexp.h` and all other files of this repository | MIT, see [`LICENSE`](LICENSE) |
 
 The licence texts of the engines and their parts are in `<engine>/licenses/`; the parts, their authors and the evidence
@@ -92,6 +121,15 @@ for each licence are listed under `components` in `<engine>/pin.json`.
 parties (Pawel Hase, Rob Robinson, Brendan J. Norman, and one by an unknown author) for which no source states a
 licence. The data set `full` passes them on unchanged; they are marked `NOASSERTION`. The data set `minimal` (`dataset`
 in `rodent/pin.json`) leaves them out.
+
+**A class with two possible readings in Patricia.** The class `Barrier` in Patricia was provided by Ciekce, the
+author of Stormphrax, where it is under GPL-3.0-or-later. No explicit statement was found that puts it under MIT for
+Patricia. As a precaution the complete sources and the text of the GPL are published, and the program as a whole may
+also be used, changed and shared under GPL-3.0-or-later.
+
+**The origin of CT800.** CT800 is derived from NG-Play by George Georgopoulos. His permission is a note in the source
+(`play.c`): copying and deriving is free if his copyright is mentioned and the new code stays open source. The author of
+CT800 publishes the whole under GPL-3.0-or-later.
 
 ## Contact
 

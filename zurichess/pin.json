@@ -1,0 +1,97 @@
+{
+  "engine": "zurichess",
+  "binary": "zurichess",
+  "licence": "BSD-3-Clause",
+  "source": {
+    "url": "https://bitbucket.org/zurichess/zurichess.git",
+    "ref": "master",
+    "refKind": "commit",
+    "commit": "ee20f164ad4adff42cfc32fc96cc927f1cd4a41e",
+    "date": "2018-11-24",
+    "time": 1543100412,
+    "tree": "8120321894eb227c826776ca58ae160bdc88e57c"
+  },
+  "copying": "LICENSE",
+  "modules": [
+    {
+      "path": "bitbucket.org/zurichess/board",
+      "version": "v1.0.0",
+      "h1": "h1:vtq0KLo13pW2nkri6s62mVFjdiKUWKRDUhTNSkhjvb8=",
+      "goModH1": "h1:2sn0Md21W9Fj8hsujZHEdy+I8Y6Rd7fiFtc9f6UX78A=",
+      "size": 41458,
+      "sha256": "c73cc4df934156af4a07ba4f77eed5f0dd25d02e72b5bff39dc40332abe8634e"
+    }
+  ],
+  "toolchain": {
+    "ndk": "30.0.16248370",
+    "clang": "Android (16134705, based on r574158c) clang version 21.0.0 (https://android.googlesource.com/toolchain/llvm-project 9f872551d3c681d06fd303b36f16ed5c274735eb)",
+    "api": 24,
+    "go": "1.27.3"
+  },
+  "abis": ["arm64-v8a", "x86_64"],
+  "needed": ["libc.so", "libdl.so", "liblog.so"],
+  "patches": [],
+  "components": [
+    {
+      "id": "zurichess",
+      "kind": "permissive",
+      "name": "Zurichess",
+      "display": "Zurichess nidwalden",
+      "version": "master 2018-11-24 (ee20f164)",
+      "spdx": "BSD-3-Clause",
+      "copyright": "Copyright (c) 2014-2015, The Zurichess Authors.",
+      "licenceFile": "licenses/BSD-3-Clause-zurichess.txt",
+      "licenceFileSha256": "f693aaecbf87edadc0732d911d6581900c3cb4566e9160a075cee8fb9d670b77",
+      "licenceFileUpstream": "LICENSE",
+      "upstreamUrl": "https://bitbucket.org/zurichess/zurichess",
+      "authorsFile": "AUTHORS",
+      "authorsUrl": "https://bitbucket.org/zurichess/zurichess/src/ee20f164ad4adff42cfc32fc96cc927f1cd4a41e/AUTHORS",
+      "protocol": "UCI",
+      "project": {"de": "dem Zurichess-Projekt", "en": "the Zurichess project"},
+      "modified": false,
+      "note": "source text unmodified; during the build Go adds the line with the Go version to go.mod and creates go.sum",
+      "evidence": "LICENSE (BSD-3-Clause) and headers of all .go files at commit ee20f164"
+    },
+    {
+      "id": "zurichess-board",
+      "kind": "free",
+      "name": "bitbucket.org/zurichess/board",
+      "version": "v1.0.0 (f39ccb08)",
+      "spdx": "BSD-3-Clause",
+      "copyright": "Copyright (c) 2014-2018, zurichess authors",
+      "licenceFile": "licenses/BSD-3-Clause-board.txt",
+      "licenceFileSha256": "030f726dba6801030b6ad124528a02bd24ed73b98a169981d14282bee0f66b26",
+      "upstreamUrl": "https://bitbucket.org/zurichess/board",
+      "embeddedIn": "zurichess",
+      "note": "v1.0.0 contains no licence file; text from commit 10080ce3 of the same author, one day later",
+      "evidence": "headers of all .go files ('BSD-style license'), LICENSE at commit 10080ce3d3ba7a2dda8652691a52dbee1e5f98d4 (2018-11-25); before that the code was part of the zurichess repository and under its LICENSE"
+    },
+    {
+      "id": "go-runtime",
+      "kind": "free",
+      "name": "Go runtime and standard library",
+      "version": "go1.27.3",
+      "spdx": "BSD-3-Clause",
+      "copyright": "Copyright 2009 The Go Authors.",
+      "licenceFile": "licenses/BSD-3-Clause-go.txt",
+      "licenceFileSha256": "911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad",
+      "upstreamUrl": "https://go.dev/",
+      "embeddedIn": "zurichess",
+      "note": "statically linked; in addition a patent grant by Google (PATENTS), which requires no notice",
+      "evidence": "LICENSE and PATENTS of the Go distribution 1.27.3 (LICENSE equal to the tag go1.27.3 on GitHub); go list -deps"
+    },
+    {
+      "id": "go-memmove-amd64",
+      "kind": "free",
+      "name": "Go runtime/memmove_amd64.s (from Inferno)",
+      "version": "go1.27.3, x86_64 only",
+      "spdx": "MIT",
+      "copyright": "Copyright © 1994-1999 Lucent Technologies Inc.; Revisions Copyright © 2000-2007 Vita Nuova Holdings Limited; Portions Copyright 2009 The Go Authors",
+      "licenceFile": "licenses/MIT-inferno.txt",
+      "licenceFileSha256": "dd8195f34fce52a70ea34ce3863d35ea38784043abb55e5e5d076b852f4bc0e7",
+      "upstreamUrl": "https://github.com/golang/go/blob/go1.27.3/src/runtime/memmove_amd64.s",
+      "embeddedIn": "zurichess",
+      "evidence": "header of src/runtime/memmove_amd64.s (Go 1.27.3); the only compiled file with this notice"
+    }
+  ]
+}

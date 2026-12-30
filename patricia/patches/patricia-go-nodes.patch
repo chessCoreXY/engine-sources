@@ -1,0 +1,41 @@
+SPDX-License-Identifier: MIT
+Copyright (c) 2026 Johannes Kindler
+Changed file: engine/src/uci.h, Patricia 5.1 at commit 67d83d70 (modified 2026-11-16).
+Part of engine-sources (patricia/patches/); "es.py build" applies it after patricia-stop-race.patch and
+patricia-quit-eof.patch to a working copy of the sources (the sources have CRLF, this patch LF; the tool
+adjusts that).
+
+Patricia 5.1: "go nodes N" without a time limit no longer sleeps after N nodes
+
+Without wtime/btime, time = INT32_MAX; after "time = std::max(2, time - move_overhead)" (default 50)
+uci.h computes "thread_info.max_time = time * 8 / 10" in int: the product overflows (undefined
+behaviour), so the result depends on the compiler. When the node limit is reached, out_of_time
+(search.h) sleeps until opt_time is used up if max_time < INT32_MAX / 3 (meant for limited playing
+strength with a clock). g++ 15 (Linux, x86_64): max_time ends up above that bound, no sleep. clang
+21 from the NDK (arm64-v8a and x86_64, checked in the assembler output for this line) multiplies in
+32 bits and divides unsigned: max_time = 429,496,688 < 715,827,882 -- after N nodes Patricia would
+sleep for many hours, "go nodes" would never come back. Now the line is computed in 64 bits, without
+an overflow: max_time = 1,717,986,877 with every compiler, no sleep; with a real clock (time far
+below 2^28 ms) the result is the same as before.
+The smoke test checks this with its first additional search, right after uci and isready in a fresh
+process: "position startpos", "go nodes 100000", expected "bestmove e2e4". This search ends at the
+node limit: depth 11 is finished after 60,237 nodes, depth 12 needs 130,416 ("go depth 12"); the
+last info line is depth 12 upperbound at 89,145 nodes, and Patricia prints no further one when it is
+stopped. Without the patch the program would sleep at the node limit, and no bestmove would come.
+Measured 2026-12-14 in an Android emulator (x86_64, and arm64-v8a translated), two fresh processes
+each: the same info lines (without time and nps), e2e4 after about 0.3 s and 1.1 s. In a mate-in-one
+position "go nodes" does not check this: there the search already ends after 2,672 nodes at the depth
+limit 127.
+
+diff --git a/engine/src/uci.h b/engine/src/uci.h
+--- a/engine/src/uci.h
++++ b/engine/src/uci.h
+@@ -445,7 +445,7 @@ void uci(ThreadInfo &thread_info, Position &position) {
+       // Calculate time allotted to search
+ 
+       time = std::max(2, time - thread_data.move_overhead);
+-      thread_info.max_time = time * 8 / 10;
++      thread_info.max_time = static_cast<int64_t>(time) * 8 / 10;
+       thread_info.opt_time = (time / 20 + increment) * 6 / 10;
+ 
+     run:

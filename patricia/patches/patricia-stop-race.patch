@@ -1,0 +1,51 @@
+SPDX-License-Identifier: MIT
+Copyright (c) 2026 Johannes Kindler
+Changed files: engine/src/search.h, engine/src/uci.h, Patricia 5.1 at commit 67d83d70 (modified 2026-11-07).
+Part of engine-sources (patricia/patches/); "es.py build" applies it to a working copy of the sources (the
+sources have CRLF, this patch LF; the tool adjusts that).
+
+Patricia 5.1: reset the stop flag before the search starts, not in the search thread
+
+"go" starts the search in a thread of its own (run_thread, uci.h); only that thread set
+thread_data.stop = false (search_position, search.h). If "stop" arrived before that -- within about
+1-2 ms after "go" --, the UCI thread set stop = true and waited in join(), and the search thread
+cleared the flag right away: the search ran until its own time was up, and until then Patricia
+answered neither isready nor quit. Whoever sends "stop" shortly after the start of a search (for
+example because a move is taken back or a new game begins) then waits for the whole search.
+Measured on a phone (arm64) ("go movetime 3000", then "stop"): 2026-11-06 in the same write 10/10
+lost, 0.5 ms later 7/10, 1 ms 1/10, 2 ms 1/10; 2026-11-07 in the same write 10/10, 0.5 ms 5/10.
+Now the UCI thread resets the flag before it starts the search thread (also for bench, which calls
+search_position directly; bench counts the same nodes as before). With the patch 0/10 at 0, 0.5, 1,
+2 and 5 ms, bestmove 1-2 ms after stop; a stop right after go gives "bestmove a1a1" (no move, as
+before with a stop at depth 1; the answer of an aborted search has to be discarded).
+
+diff --git a/engine/src/search.h b/engine/src/search.h
+--- a/engine/src/search.h
++++ b/engine/src/search.h
+@@ -1427,7 +1427,6 @@ void search_position(Position &position, ThreadInfo &thread_info,
+   // Tell threads to start
+   idle_barrier.arrive_and_wait();
+ 
+-  thread_data.stop = false;
+   iterative_deepen(position, thread_info, TT);
+   if (!thread_info.doing_datagen) {
+     thread_data.stop = true;
+diff --git a/engine/src/uci.h b/engine/src/uci.h
+--- a/engine/src/uci.h
++++ b/engine/src/uci.h
+@@ -135,6 +135,7 @@ void bench(Position &position, ThreadInfo &thread_info) {
+     new_game(thread_info, TT);
+     set_board(position, thread_info, fen);
+     thread_info.start_time = std::chrono::steady_clock::now();
++    thread_data.stop = false;
+     search_position(position, thread_info, TT);
+     total_nodes += thread_info.nodes;
+   }
+@@ -440,6 +441,7 @@ void uci(ThreadInfo &thread_info, Position &position) {
+       thread_info.opt_time = (time / 20 + increment) * 6 / 10;
+ 
+     run:
++      thread_data.stop = false;
+       run_thread(position, thread_info, s);
+     }
+ 

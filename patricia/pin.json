@@ -1,0 +1,179 @@
+{
+  "engine": "patricia",
+  "binary": "patricia",
+  "licence": "MIT",
+  "source": {
+    "url": "https://github.com/Adam-Kulju/Patricia.git",
+    "ref": "main",
+    "refKind": "commit",
+    "commit": "67d83d7056801cfab868872d27b99d192488a316",
+    "tree": "cd61206c85d435312fbd45e234490739b508c408",
+    "date": "2026-09-12",
+    "time": 1789239374,
+    "exclude": ["gui/Patricia-Linux.zip", "gui/Patricia-Windows.zip", "Patricia_logo.png"],
+    "keptTree": "dae4c12b4b062a37f00fb965e8184d969bb9f8ed",
+    "excludeNote": {
+      "de": "Fertige Programme mit Oberfläche für Linux und Windows (darin fremde Bibliotheken ohne Lizenztexte) und das Logo (Herkunft unbekannt); zum Bauen und Starten nicht nötig",
+      "en": "prebuilt programs with a user interface for Linux and Windows (containing third-party libraries without licence texts) and the logo (origin unknown); not needed to build or run"
+    }
+  },
+  "copying": "LICENSE",
+  "toolchain": {
+    "ndk": "30.0.16248370",
+    "clang": "Android (16134705, based on r574158c) clang version 21.0.0 (https://android.googlesource.com/toolchain/llvm-project 9f872551d3c681d06fd303b36f16ed5c274735eb)",
+    "api": 24
+  },
+  "abis": ["arm64-v8a", "x86_64"],
+  "needed": ["libc.so", "libm.so", "libdl.so"],
+  "patches": [
+    {
+      "file": "patches/patricia-stop-race.patch",
+      "sha256": "e707900ea2dd29c6c7e4bc4cfcec2eab9fea8c4cf95aaeb0cb5fe89721303e4c",
+      "newline": "crlf",
+      "licence": "MIT",
+      "note": {
+        "de": "Das Stopp-Zeichen wird vor dem Start der Suche zurückgesetzt, nicht im Such-Thread (sonst geht ein „stop“ direkt nach „go“ verloren)",
+        "en": "the stop flag is reset before the search starts, not in the search thread (otherwise a \"stop\" right after \"go\" is lost)"
+      },
+      "date": "2026-11-07"
+    },
+    {
+      "file": "patches/patricia-quit-eof.patch",
+      "sha256": "19815fb5c88061283eb79521ec868df6a90744a41cada5f105adb83032e9b4de",
+      "newline": "crlf",
+      "licence": "MIT",
+      "note": {
+        "de": "„quit“ und das Ende der Eingabe beenden erst die laufende Suche (sonst Absturz während einer Suche)",
+        "en": "\"quit\" and end of input stop the running search first (otherwise a crash during a search)"
+      },
+      "date": "2026-11-07"
+    },
+    {
+      "file": "patches/patricia-go-nodes.patch",
+      "sha256": "ab9a457f72f93b5e9b4a21717f943dc2593a09c3f6a96fb3bcaf980f2f64db8e",
+      "newline": "crlf",
+      "licence": "MIT",
+      "note": {
+        "de": "Die Zeitgrenze wird in 64 Bit gerechnet (sonst schläft das mit clang gebaute Programm nach „go nodes N“ ohne Zeitangabe viele Stunden)",
+        "en": "the time limit is computed in 64 bits (otherwise the program built with clang sleeps for many hours after \"go nodes N\" without a time limit)"
+      },
+      "date": "2026-11-16"
+    }
+  ],
+  "patchedTree": "sha256:2e76ee5e49576baaa493b85417ae1382cc4a75fdfd3bf1f48b024c2eeacaf868",
+  "components": [
+    {
+      "id": "patricia",
+      "kind": "permissive",
+      "name": "Patricia",
+      "display": "Patricia 5.1",
+      "version": "5.1 (67d83d70, 2026-09-12)",
+      "spdx": "MIT",
+      "copyright": "Copyright (c) 2024 Adam Kulju",
+      "licenceFile": "licenses/MIT-Patricia.txt",
+      "licenceFileSha256": "9a84dbbdf79f3ce37ebb6e68581cef97802912a2048e7d79c29083e287301361",
+      "licenceFileUpstream": "LICENSE",
+      "alsoUnder": {
+        "spdx": "GPL-3.0-or-later",
+        "licenceFile": "licenses/GPL-3.0.txt",
+        "licenceFileSha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+      },
+      "upstreamUrl": "https://github.com/Adam-Kulju/Patricia",
+      "protocol": "UCI",
+      "project": {"de": "dem Patricia-Projekt", "en": "the Patricia project"},
+      "modified": true,
+      "changes": {
+        "de": "Das Stopp-Zeichen wird vor dem Start der Suche zurückgesetzt; „quit“ und das Ende der Eingabe beenden erst die laufende Suche; „go nodes“ ohne Zeitangabe endet nach den Knoten (Zeitgrenze in 64 Bit gerechnet)",
+        "en": "the stop flag is reset before the search starts; \"quit\" and end of input stop the running search first; \"go nodes\" without a time limit ends after the nodes (time limit computed in 64 bits)"
+      },
+      "changedDate": "2026-11-16",
+      "evidence": "LICENSE at the pinned commit (MIT, sha256 9a84dbbd…01361), unchanged since the first commit of the repository; exception: the class Barrier (component patricia-barrier). alsoUnder: because of that class the program as a whole is offered under GPL-3.0-or-later as well, as a precaution"
+    },
+    {
+      "id": "patricia-barrier",
+      "kind": "free",
+      "name": "class Barrier (engine/src/utils.h), by Ciekce (Stormphrax)",
+      "displayName": {"de": "Klasse Barrier (engine/src/utils.h), von Ciekce (Stormphrax)", "en": "class Barrier (engine/src/utils.h), by Ciekce (Stormphrax)"},
+      "version": "in the Patricia tree at the pinned commit",
+      "spdx": "GPL-3.0-or-later",
+      "copyright": "Ciekce (Stormphrax)",
+      "licenceFile": "licenses/GPL-3.0.txt",
+      "licenceFileSha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+      "upstreamUrl": "https://github.com/Ciekce/Stormphrax",
+      "embeddedIn": "patricia",
+      "attribution": {
+        "de": "Von Ciekce für Patricia bereitgestellt; in Stormphrax steht diese Klasse unter GPL-3.0-or-later. Vorsorglich darf das mitgelieferte Patricia-Programm als Ganzes auch nach der GPL-3.0-or-later genutzt, geändert und weitergegeben werden; der vollständige Quelltext liegt im Quellpaket.",
+        "en": "Provided by Ciekce for Patricia; in Stormphrax this class is under GPL-3.0-or-later. As a precaution, the included Patricia program as a whole may also be used, changed and shared under GPL-3.0-or-later; the complete source code is in the source package.",
+        "links": []
+      },
+      "evidence": "comment in utils.h at the pinned commit (the code was provided by Ciekce for Patricia); the same class in Stormphrax, src/util/barrier.h, has a GPL-3.0-or-later header; no explicit statement was found that puts it under MIT for Patricia, so both readings are covered (alsoUnder of the program)"
+    },
+    {
+      "id": "patricia-nets",
+      "kind": "free",
+      "name": "nets fingolfin.nnue, finarfin.nnue, feanor.nnue",
+      "displayName": {"de": "Netze fingolfin.nnue, finarfin.nnue, feanor.nnue", "en": "nets fingolfin.nnue, finarfin.nnue, feanor.nnue"},
+      "version": "in the Patricia tree at the pinned commit (sha256 31033ebb…, a18cdd9a…, 708d517d…)",
+      "spdx": "MIT",
+      "copyright": "Copyright (c) 2024 Adam Kulju",
+      "upstreamUrl": "https://github.com/Adam-Kulju/Patricia",
+      "embeddedIn": "patricia",
+      "evidence": "files in the repository under LICENSE (MIT), no separate licence statement; README: training with data of the author's own engine Willow"
+    },
+    {
+      "id": "fathom",
+      "kind": "free",
+      "name": "Fathom (engine/src/fathom)",
+      "version": "in the Patricia tree at the pinned commit",
+      "spdx": "MIT",
+      "copyright": "Copyright (c) 2013-2018 Ronald de Man; Copyright (c) 2015 basil00; Copyright (c) 2016-2024 by Jon Dart",
+      "licenceFile": "licenses/MIT-Fathom.txt",
+      "licenceFileSha256": "b149e506b1fbb7e743c3065aa42440dbef410d5323c1097f4f7b64192a1464a8",
+      "licenceFileUpstream": "engine/src/fathom/LICENSE.txt",
+      "upstreamUrl": "https://github.com/jdart1/Fathom",
+      "embeddedIn": "patricia",
+      "evidence": "engine/src/fathom/LICENSE.txt at the pinned commit (MIT); stdendian.h there 'Public Domain'"
+    },
+    {
+      "id": "patricia-incbin",
+      "kind": "free",
+      "name": "incbin (engine/src/incbin.h)",
+      "version": "in the Patricia tree at the pinned commit",
+      "spdx": "Unlicense",
+      "copyright": "Dale Weiler (public domain)",
+      "licenceUrl": "https://github.com/graphitemaster/incbin/blob/main/UNLICENSE",
+      "upstreamUrl": "https://github.com/graphitemaster/incbin",
+      "embeddedIn": "patricia",
+      "voluntary": true,
+      "evidence": "@author Dale Weiler in incbin.h at the pinned commit; UNLICENSE in the upstream repository (read 2026-12-04)"
+    },
+    {
+      "id": "simd-altair-midnight",
+      "kind": "free",
+      "name": "simd.h, based on Altair and Midnight (engine/src/simd.h)",
+      "displayName": {"de": "simd.h nach Altair und Midnight (engine/src/simd.h)", "en": "simd.h, based on Altair and Midnight (engine/src/simd.h)"},
+      "version": "in the Patricia tree at the pinned commit",
+      "spdx": "MIT",
+      "copyright": "Copyright (c) 2023 Alex2262; Copyright (c) 2023 archishou",
+      "licenceUrl": "https://github.com/Alex2262/AltairChessEngine/blob/master/LICENSE",
+      "upstreamUrl": "https://github.com/Alex2262/AltairChessEngine",
+      "embeddedIn": "patricia",
+      "voluntary": true,
+      "note": "only active with AVX2/AVX-512, not compiled into these programs; Midnight: https://github.com/archishou/MidnightChessEngine/blob/master/LICENSE",
+      "evidence": "comment in simd.h at the pinned commit; LICENSE of both projects (MIT, read 2026-12-04)"
+    },
+    {
+      "id": "llvm-libcxx",
+      "kind": "free",
+      "name": "LLVM libc++/libc++abi",
+      "version": "NDK 30.0.16248370, llvm-project 9f872551d3c681d06fd303b36f16ed5c274735eb",
+      "spdx": "Apache-2.0 WITH LLVM-exception",
+      "licenceUrl": "https://github.com/llvm/llvm-project/blob/main/libcxx/LICENSE.TXT",
+      "upstreamUrl": "https://android.googlesource.com/toolchain/llvm-project",
+      "embeddedIn": "patricia",
+      "voluntary": true,
+      "note": "statically linked (-static-libstdc++); the LLVM policy requires no notice, this line is voluntary",
+      "evidence": "libcxx/LICENSE.TXT (Apache-2.0 WITH LLVM-exception), LLVM Developer Policy; no shared C++ library is needed (NEEDED: Bionic only)"
+    }
+  ]
+}

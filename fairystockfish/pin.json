@@ -1,0 +1,71 @@
+{
+  "engine": "fairystockfish",
+  "binary": "fairystockfish",
+  "licence": "GPL-3.0-or-later",
+  "source": {
+    "url": "https://github.com/fairy-stockfish/Fairy-Stockfish.git",
+    "ref": "master",
+    "refKind": "commit",
+    "commit": "4e3d0147d5b8da1b780a29f0b3e1d24311d028fa",
+    "tree": "5a8842c167f6c2782ab019f8d3a09e1968065853",
+    "date": "2026-11-05",
+    "time": 1793895014
+  },
+  "copying": "Copying.txt",
+  "toolchain": {
+    "ndk": "30.0.16248370",
+    "clang": "Android (16134705, based on r574158c) clang version 21.0.0 (https://android.googlesource.com/toolchain/llvm-project 9f872551d3c681d06fd303b36f16ed5c274735eb)",
+    "api": 24
+  },
+  "abis": ["arm64-v8a", "x86_64"],
+  "needed": ["libc.so", "libm.so", "libdl.so"],
+  "patches": [],
+  "components": [
+    {
+      "id": "fairystockfish",
+      "kind": "copyleft",
+      "name": "Fairy-Stockfish",
+      "display": "Fairy-Stockfish",
+      "version": "master 2026-11-05 (4e3d0147)",
+      "spdx": "GPL-3.0-or-later",
+      "copyright": "Copyright (C) 2018-2022 Fabian Fichter; Copyright (C) 2004-2022 The Stockfish developers (see AUTHORS file)",
+      "licenceFile": "licenses/GPL-3.0.txt",
+      "licenceFileSha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
+      "licenceFileUpstream": "Copying.txt",
+      "upstreamUrl": "https://github.com/fairy-stockfish/Fairy-Stockfish",
+      "authorsFile": "AUTHORS",
+      "authorsUrl": "https://github.com/fairy-stockfish/Fairy-Stockfish/blob/4e3d0147d5b8da1b780a29f0b3e1d24311d028fa/AUTHORS",
+      "protocol": "UCI",
+      "project": {"de": "dem Fairy-Stockfish-Projekt oder dem Stockfish-Projekt", "en": "the Fairy-Stockfish project or the Stockfish project"},
+      "modified": false,
+      "evidence": "header 'version 3 of the License, or (at your option) any later version' in 66 of 68 source files (.cpp/.h) under src/ at the pinned commit; the other two are incbin.h (Unlicense) and pyffish.cpp (Python binding, not in the program); Copying.txt with LF is the GPLv3 text (sha256 8ceb4b9e…eb65b903)"
+    },
+    {
+      "id": "llvm-libcxx",
+      "kind": "free",
+      "name": "LLVM libc++/libc++abi",
+      "version": "NDK 30.0.16248370, llvm-project 9f872551d3c681d06fd303b36f16ed5c274735eb",
+      "spdx": "Apache-2.0 WITH LLVM-exception",
+      "licenceUrl": "https://github.com/llvm/llvm-project/blob/main/libcxx/LICENSE.TXT",
+      "upstreamUrl": "https://android.googlesource.com/toolchain/llvm-project",
+      "embeddedIn": "fairystockfish",
+      "voluntary": true,
+      "note": "statically linked (-static-libstdc++); the LLVM policy requires no notice, this line is voluntary",
+      "evidence": "libcxx/LICENSE.TXT (Apache-2.0 WITH LLVM-exception), LLVM Developer Policy; no shared C++ library is needed (NEEDED: Bionic only)"
+    },
+    {
+      "id": "fairystockfish-incbin",
+      "kind": "free",
+      "name": "incbin (src/incbin/incbin.h)",
+      "version": "in the Fairy-Stockfish tree at the pinned commit",
+      "spdx": "Unlicense",
+      "copyright": "Dale Weiler (public domain, see src/incbin/UNLICENCE)",
+      "licenceFileUpstream": "src/incbin/UNLICENCE",
+      "upstreamUrl": "https://github.com/graphitemaster/incbin",
+      "embeddedIn": "fairystockfish",
+      "voluntary": true,
+      "note": "only included (src/evaluate.cpp); with NNUE_EMBEDDING_OFF it embeds nothing, this line is voluntary",
+      "evidence": "file src/incbin/UNLICENCE at the pinned commit; incbin.h names Dale Weiler"
+    }
+  ]
+}

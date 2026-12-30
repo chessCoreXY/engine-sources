@@ -1,0 +1,45 @@
+SPDX-License-Identifier: MIT
+Copyright (c) 2026 Johannes Kindler
+Changed file: engine/src/uci.h, Patricia 5.1 at commit 67d83d70 (modified 2026-11-07).
+Part of engine-sources (patricia/patches/); "es.py build" applies it to a working copy of the sources (the
+sources have CRLF, this patch LF; the tool adjusts that).
+
+Patricia 5.1: "quit" and EOF on stdin stop the running search first
+
+"quit" called std::exit(0) without stopping the search thread: exit released the global objects
+(hash table TT) while it was still searching -- SIGSEGV in the search thread. EOF on stdin ended the
+loop in uci(); that destroyed the std::thread that was still running -- std::terminate, SIGABRT.
+Measured on a phone (arm64) during a search: quit without stop 2026-11-06 7/7 and 2026-11-07 15/15
+SIGSEGV (exit code 0, but a crash in the logcat), EOF without quit 1/1 and 5/5 SIGABRT (exit code
+134); stop, quit, EOF 5/5 clean. It matters when quit comes without stop, or when the program that
+started Patricia dies during a search and closes stdin without sending quit. Now quit stops the
+search like stop does (set the flag, join) and then continues as before; EOF counts as quit. With
+the patch all three ways 5/5 exit code 0 without a crash, end after 17-40 ms.
+
+diff --git a/engine/src/uci.h b/engine/src/uci.h
+--- a/engine/src/uci.h
++++ b/engine/src/uci.h
+@@ -174,7 +174,10 @@ void uci(ThreadInfo &thread_info, Position &position) {
+ 
+   std::thread s;
+ 
+-  while (getline(std::cin, input)) {
++  while (true) {
++    if (!getline(std::cin, input)) {
++      input = "quit";
++    }
+ 
+     std::istringstream input_stream(input);
+ 
+@@ -191,6 +194,11 @@ void uci(ThreadInfo &thread_info, Position &position) {
+     }
+ 
+     if (command == "quit") {
++      thread_data.stop = true;
++      if (s.joinable()) {
++        s.join();
++      }
++
+       thread_data.terminate = true;
+ 
+       reset_barrier.arrive_and_wait();

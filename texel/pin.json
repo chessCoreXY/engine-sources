@@ -1,0 +1,131 @@
+{
+  "engine": "texel",
+  "binary": "texel",
+  "licence": "GPL-3.0-or-later",
+  "source": {
+    "url": "https://github.com/peterosterlund2/texel.git",
+    "ref": "1.12",
+    "commit": "bd5698c67f3c1841db623296cfd49d4a37abd5a3",
+    "date": "2025-01-05",
+    "time": 1736066188,
+    "tree": "6ba3588a7f30e8ded86346871241b6e0f23b14a2",
+    "exclude": ["app/bookgui/ChessCases.ttf"],
+    "keptTree": "54c06fafe76af78ccb365e73fcbdfea5d41e4251",
+    "excludeNote": {
+      "de": "Die Schrift „Chess Cases“ der Oberfläche bookgui trägt keine Lizenzangabe; Quellen im Netz nennen sie teils „Freeware“, teils „free for personal use“. Für den Bau der Engine braucht man sie nicht; darum fehlt sie hier.",
+      "en": "The font “Chess Cases” used by the bookgui program carries no licence statement; sources on the web call it “freeware” or “free for personal use”. It is not needed to build the engine and is left out here."
+    }
+  },
+  "copying": "COPYING",
+  "toolchain": {
+    "ndk": "30.0.16248370",
+    "clang": "Android (16134705, based on r574158c) clang version 21.0.0 (https://android.googlesource.com/toolchain/llvm-project 9f872551d3c681d06fd303b36f16ed5c274735eb)",
+    "api": 24,
+    "cmake": "3.22.1"
+  },
+  "abis": ["arm64-v8a", "x86_64"],
+  "needed": ["libc.so", "libm.so", "libdl.so"],
+  "patches": [],
+  "components": [
+    {
+      "id": "texel",
+      "kind": "copyleft",
+      "name": "Texel",
+      "display": "Texel 1.12",
+      "version": "1.12 (bd5698c6)",
+      "spdx": "GPL-3.0-or-later",
+      "copyright": "Copyright (C) 2012-2023 Peter Österlund",
+      "licenceFile": "licenses/GPL-3.0.txt",
+      "licenceFileSha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
+      "licenceFileUpstream": "COPYING",
+      "upstreamUrl": "https://github.com/peterosterlund2/texel",
+      "protocol": "UCI",
+      "project": {"de": "dem Texel-Projekt", "en": "the Texel project"},
+      "modified": false,
+      "evidence": "header 'version 3 of the License, or (at your option) any later version' in all 91 C++ files of the author in lib/texellib and app/texel at the pinned commit; COPYING is the GPLv3 text (sha256 8ceb4b9e…eb65b903)"
+    },
+    {
+      "id": "texel-net",
+      "kind": "free",
+      "name": "nndata.tbin.compr",
+      "version": "sha256 4015448629d5…4a754a51",
+      "spdx": "GPL-3.0-or-later",
+      "copyright": "Copyright (C) Peter Österlund",
+      "licenceFileUpstream": "COPYING",
+      "upstreamUrl": "https://github.com/peterosterlund2/texel",
+      "embeddedIn": "texel",
+      "note": "no separate licence statement; part of the repository and of the program, therefore the same licence",
+      "evidence": "net in the repository under COPYING, embedded through nn/nndata.cpp.in; training with positions evaluated by Texel itself according to ChangeLog.txt (since 1.10)"
+    },
+    {
+      "id": "gaviota-probing",
+      "kind": "free",
+      "name": "Gaviota Tablebases Probing Code",
+      "version": "0.4, in the Texel tree at the pinned commit",
+      "spdx": "MIT",
+      "copyright": "Copyright (c) 2010 Miguel A. Ballicora",
+      "licenceFile": "licenses/MIT-gaviota.txt",
+      "licenceFileSha256": "6b522714f8c1790dabdecbf3ae9fdd18c5a5151d0d3c7dde5994cde886ef0e70",
+      "licenceFileUpstream": "lib/texellib/tb/gtb/license.txt",
+      "upstreamUrl": "https://github.com/peterosterlund2/texel",
+      "embeddedIn": "texel",
+      "evidence": "lib/texellib/tb/gtb/license.txt and headers of the gtb files (X11/MIT); symbols tb_init, tb_probe_hard in the program"
+    },
+    {
+      "id": "lzma-sdk",
+      "kind": "free",
+      "name": "LZMA SDK (decoder)",
+      "version": "2009-02-02, in the Texel tree at the pinned commit",
+      "spdx": "LicenseRef-LZMA-SDK-public-domain",
+      "licenceName": {"de": "gemeinfrei (LZMA SDK)", "en": "public domain (LZMA SDK)"},
+      "copyright": "Igor Pavlov (public domain)",
+      "licenceFileUpstream": "lib/texellib/tb/gtb/license.txt",
+      "upstreamUrl": "https://www.7-zip.org/sdk.html",
+      "embeddedIn": "texel",
+      "voluntary": true,
+      "evidence": "'Igor Pavlov : Public domain' in the headers of the files in lib/texellib/tb/gtb/compression/lzma and in license.txt"
+    },
+    {
+      "id": "syzygy-probing",
+      "kind": "free",
+      "name": "Syzygy tablebases probing code",
+      "version": "in the Texel tree at the pinned commit",
+      "spdx": "LicenseRef-Syzygy-probing",
+      "licenceName": {"de": "frei, ohne Einschränkungen", "en": "free, without restrictions"},
+      "copyright": "Copyright (c) 2011-2013 Ronald de Man",
+      "licenceFileUpstream": "lib/texellib/tb/syzygy/rtb-probe.cpp",
+      "upstreamUrl": "https://github.com/syzygy1/tb",
+      "embeddedIn": "texel",
+      "voluntary": true,
+      "note": "wording of the file: 'This file may be redistributed and/or modified without restrictions.'",
+      "evidence": "headers of rtb-probe.cpp and rtb-core-impl.hpp; readme.txt, section Copyright"
+    },
+    {
+      "id": "texel-incbin",
+      "kind": "free",
+      "name": "incbin (lib/texellib/nn/incbin.h)",
+      "version": "in the Texel tree at the pinned commit",
+      "spdx": "Unlicense",
+      "copyright": "Dale Weiler (public domain)",
+      "licenceFile": "licenses/Unlicense-incbin.txt",
+      "licenceFileSha256": "7e12e5df4bae12cb21581ba157ced20e1986a0508dd10d0e8a4ab9a4cf94e85c",
+      "upstreamUrl": "https://github.com/graphitemaster/incbin",
+      "embeddedIn": "texel",
+      "voluntary": true,
+      "evidence": "incbin.h names Dale Weiler; UNLICENSE in the repository graphitemaster/incbin (commit d2a4d19c, 2015)"
+    },
+    {
+      "id": "llvm-libcxx",
+      "kind": "free",
+      "name": "LLVM libc++/libc++abi",
+      "version": "NDK 30.0.16248370, llvm-project 9f872551d3c681d06fd303b36f16ed5c274735eb",
+      "spdx": "Apache-2.0 WITH LLVM-exception",
+      "licenceUrl": "https://github.com/llvm/llvm-project/blob/main/libcxx/LICENSE.TXT",
+      "upstreamUrl": "https://android.googlesource.com/toolchain/llvm-project",
+      "embeddedIn": "texel",
+      "voluntary": true,
+      "note": "statically linked (ANDROID_STL=c++_static), with libunwind; the LLVM policy requires no notice, this line is voluntary; same name as for the other engines, so that a common licence page shows the line once",
+      "evidence": "libcxx/LICENSE.TXT (Apache-2.0 WITH LLVM-exception), LLVM Developer Policy; present in the program according to llvm-nm (__cxxabiv1, libunwind)"
+    }
+  ]
+}
