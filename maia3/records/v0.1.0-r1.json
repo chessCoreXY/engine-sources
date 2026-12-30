@@ -1,0 +1,74 @@
+{
+  "abis": {
+    "arm64-v8a": {
+      "elf": {
+        "align": 16384,
+        "interp": "/system/bin/linker64",
+        "machine": 183,
+        "needed": [
+          "libdl.so",
+          "libm.so",
+          "libc.so"
+        ],
+        "type": "DYN"
+      },
+      "flags": {
+        "cxx": "-std=c++17 -stdlib=libc++ -O2 -DNDEBUG -D_FORTIFY_SOURCE=2 -Wall -Wextra -Wpedantic -fPIE -fno-exceptions -fno-rtti -ffp-contract=off -ffunction-sections -fdata-sections -Isrc -Ithird_party/onnxruntime -Werror",
+        "ld": "-static-libstdc++ -pie -Wl,-z,max-page-size=16384 -Wl,-z,now -Wl,-z,relro -Wl,--gc-sections",
+        "libs": "-ldl"
+      },
+      "path": "lib/arm64-v8a/libmaia3.so",
+      "sha256": "7656e688b06d4b816142e65371befc97f5df1e02560e6bab813f12d586f93f73",
+      "size": 161936
+    },
+    "x86_64": {
+      "elf": {
+        "align": 16384,
+        "interp": "/system/bin/linker64",
+        "machine": 62,
+        "needed": [
+          "libdl.so",
+          "libm.so",
+          "libc.so"
+        ],
+        "type": "DYN"
+      },
+      "flags": {
+        "cxx": "-std=c++17 -stdlib=libc++ -O2 -DNDEBUG -D_FORTIFY_SOURCE=2 -Wall -Wextra -Wpedantic -fPIE -fno-exceptions -fno-rtti -ffp-contract=off -ffunction-sections -fdata-sections -Isrc -Ithird_party/onnxruntime -Werror",
+        "ld": "-static-libstdc++ -pie -Wl,-z,max-page-size=16384 -Wl,-z,now -Wl,-z,relro -Wl,--gc-sections",
+        "libs": "-ldl"
+      },
+      "path": "lib/x86_64/libmaia3.so",
+      "sha256": "59401133348eb8a6a7c91310efa3cb702b8d4df98f19a5a63caf3f41e153088e",
+      "size": 164368
+    }
+  },
+  "binary": "maia3",
+  "engine": "maia3",
+  "format": 1,
+  "licence": "AGPL-3.0-only",
+  "needed": [
+    "libc.so",
+    "libdl.so",
+    "libm.so"
+  ],
+  "nets": {},
+  "recipe": {
+    "commit": "00f20751087f1f6154df2e30f9f7b83e95f7e41a",
+    "dirty": false,
+    "files": "sha256:1fe6deff1a8e88a8aa30d0346dba5065a8ac8793e8b73efd824ef3f0117beb49"
+  },
+  "source": {
+    "commit": "beeef8ada72383b5c5228d6317b9d7bba8f7d63e",
+    "date": "2026-12-30",
+    "ref": "v0.1.0",
+    "tree": "ecb1325f78ec29aed91e53a92dec49d600bcd1ae",
+    "url": "https://github.com/chessCoreXY/maia3-onnx-uci.git"
+  },
+  "toolchain": {
+    "api": 24,
+    "clang": "Android (16134705, based on r574158c) clang version 21.0.0 (https://android.googlesource.com/toolchain/llvm-project 9f872551d3c681d06fd303b36f16ed5c274735eb)",
+    "host": "windows-x86_64",
+    "ndk": "30.0.16248370"
+  }
+}
